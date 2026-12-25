@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bi from '../components/Bi.astro';
+import ProjectDiagram from '../components/ProjectDiagram.astro';
+import {
+  PROFILE,
+  EXPERIENCE,
+  EDUCATION,
+  SKILL_GROUPS,
+  CERTIFICATES,
+} from '../data/profile';
+import { PROJECTS, CATEGORY_LABELS } from '../data/projects';
+
+const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', 'data', 'engineering'];
+---
+<BaseLayout
+  title="Vitor Fernandes Gomes — Dados, IA Aplicada & Inovação"
+  description="Portfólio pessoal de Vitor Fernandes Gomes: projetos em Dados, BI, LLMs, automação e pesquisa na UFJF e MRS Logística."
+  isHome={true}
+>
+  <!-- HERO com textura pontilhada mascarada restrita à abertura + arco arquitetônico SVG -->
+  <section id="hero-section" class="hero-section">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="container hero-content">
+      <p class="hero-eyebrow">
+        <Bi pt={PROFILE.roleLine.pt} en={PROFILE.roleLine.en} />
+      </p>
+      <h1 class="hero-title">{PROFILE.fullName}</h1>
+      <p class="hero-intro">
+        <Bi pt={PROFILE.heroIntro.pt} en={PROFILE.heroIntro.en} />
+      </p>
+      <div class="hero-actions">
+        <a href="#projetos" class="action-primary">
+          <Bi pt="Explorar projetos" en="Explore projects" />
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href={PROFILE.cvUrl} download class="action-secondary link-u">
+          <Bi pt="Baixar currículo (PDF)" en="Download resume (PDF)" />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-arch" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path class="hero-arch-fill" d="M0,72 Q720,-22 1440,72 L1440,72 L0,72 Z"></path>
+        <path class="hero-arch-stroke" d="M0,72 Q720,-22 1440,72" fill="none" stroke-width="1.5"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- VITRINE DE PROJETOS (superfície 100% lisa) -->
+  <section id="projetos" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">
+            <Bi pt="Vitrine" en="Showcase" />
+          </p>
+          <h2 class="section-title">
+            <Bi pt="Projetos selecionados" en="Selected projects" />
+          </h2>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="Filtrar projetos por área">
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-filter={cat}
+              class={`filter-btn link-u ${cat === 'all' ? 'is-active' : ''}`}
+            >
+              <Bi pt={CATEGORY_LABELS[cat].pt} en={CATEGORY_LABELS[cat].en} />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="project-list">
+        {PROJECTS.map((project) => (
+          <a
+            href={`/projetos/${project.slug}/`}
+            class={`project-row ${project.featured ? '' : 'is-hidden'}`}
+            data-project-row
+            data-cat={project.category}
+            data-featured={String(project.featured)}
+          >
+            <div>
+              <p class="project-row-meta">
+                {project.year} · <Bi pt={project.context.pt} en={project.context.en} />
+              </p>
+              <h3 class="project-row-title">
+                <Bi pt={project.title.pt} en={project.title.en} />
+              </h3>
+              <p class="project-row-summary">
+                <Bi pt={project.summary.pt} en={project.summary.en} />
+              </p>
+              <span class="project-row-cta">
+                <Bi pt="Abrir estudo de caso" en="Open case study" />
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+
+            <div class="project-diagram-thumb">
+              <ProjectDiagram type={project.diagramType} compact={true} />
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="show-more-wrap">
+        <button type="button" id="show-more-projects" class="show-more-btn">
+          <Bi pt="Mostrar todos os 8 projetos" en="Show all 8 projects" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAJETÓRIA, FORMAÇÃO & FERRAMENTAS -->
+  <section id="trajetoria" class="section section-border">
+    <div class="container split-grid">
+      <div>
+        <div class="section-head">
+          <div>
+            <p class="section-label">
+              <Bi pt="Trajetória" en="Experience" />
+            </p>
+            <h2 class="section-title">
+              <Bi pt="Experiência e pesquisa" en="Experience & research" />
+            </h2>
+          </div>
+        </div>
+
+        <div class="timeline-list">
+          {EXPERIENCE.map((item) => (
+            <article class="timeline-item">
+              <div class="timeline-top">
+                <h3 class="timeline-role">
+                  <Bi pt={item.role.pt} en={item.role.en} />
+                </h3>
+                <span class="timeline-period">
+                  <Bi pt={item.period.pt} en={item.period.en} />
+                </span>
+              </div>
+              <p class="timeline-org">{item.org}</p>
+              <p class="timeline-desc">
+                <Bi pt={item.summary.pt} en={item.summary.en} />
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div class="side-block">
+          <h3 class="side-heading">
+            <Bi pt="Sobre" en="About" />
+          </h3>
+          <p class="timeline-desc">
+            <Bi pt={PROFILE.aboutNote.pt} en={PROFILE.aboutNote.en} />
+          </p>
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-heading">
+            <Bi pt="Formação acadêmica" en="Education" />
+          </h3>
+          {EDUCATION.map((edu) => (
+            <div class="edu-item">
+              <p class="edu-degree">
+                <Bi pt={edu.degree.pt} en={edu.degree.en} />
+              </p>
+              <p class="edu-meta">{edu.institution}</p>
+              <p class="edu-meta mono" style="font-size: 0.75rem; margin-top: 0.15rem;">
+                <Bi pt={edu.period.pt} en={edu.period.en} /> · <Bi pt={edu.status.pt} en={edu.status.en} />
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="side-block">
+          <h3 class="side-heading">
+            <Bi pt="Ferramentas do dia a dia" en="Core tools" />
+          </h3>
+          {SKILL_GROUPS.map((group) => (
+            <div class="skill-row">
+              <p class="skill-label">
+                <Bi pt={group.label.pt} en={group.label.en} />
+              </p>
+              <p class="skill-items">{group.items}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICADOS -->
+  <section id="certificados" class="section section-border">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">
+            <Bi pt="Formação complementar" en="Continuing education" />
+          </p>
+          <h2 class="section-title">
+            <Bi pt="Certificados" en="Certificates" />
+          </h2>
+        </div>
+      </div>
+
+      <div class="cert-list">
+        {CERTIFICATES.map((cert) => (
+          <div class="cert-row">
+            <span class="cert-title">
+              <Bi pt={cert.title.pt} en={cert.title.en} />
+            </span>
+            <span class="cert-meta">
+              <span>{cert.issuer}</span>
+              <span>
+                <Bi pt={cert.date.pt} en={cert.date.en} />
+              </span>
+              {cert.url && (
+                <a
+                  href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cert-link link-u"
+                >
+                  <Bi pt="Abrir ↗" en="View ↗" />
+                </a>
+              )}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="section section-border">
+    <div class="container contact-grid">
+      <div>
+        <p class="section-label">
+          <Bi pt="Contato" en="Contact" />
+        </p>
+        <h2 class="section-title">
+          <Bi pt="Vamos conversar sobre dados, IA ou oportunidades." en="Let’s talk about data, AI, or opportunities." />
+        </h2>
+        <div class="contact-email-wrap">
+          <a href={`mailto:${PROFILE.email}`} class="contact-email link-u">
+            {PROFILE.email}
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="copy-btn"
+            data-email={PROFILE.email}
+          >
+            <Bi pt="Copiar e-mail" en="Copy email" />
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-links">
+        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="link-u">
+          LinkedIn ↗
+        </a>
+        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="link-u">
+          GitHub ↗
+        </a>
+        <a href={PROFILE.cvUrl} download class="link-u">
+          <Bi pt="Currículo (PDF) ↓" en="Resume (PDF) ↓" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

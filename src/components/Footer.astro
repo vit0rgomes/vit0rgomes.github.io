@@ -1,0 +1,15 @@
+---
+import Bi from './Bi.astro';
+import { PROFILE } from '../data/profile';
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>{PROFILE.fullName} · {PROFILE.location}</span>
+    <span>
+      <Bi
+        pt="Feito com Astro · Hospedado no GitHub Pages"
+        en="Built with Astro · Hosted on GitHub Pages"
+      />
+    </span>
+  </div>
+</footer>

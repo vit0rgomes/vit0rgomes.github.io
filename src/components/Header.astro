@@ -1,0 +1,85 @@
+---
+import Bi from './Bi.astro';
+
+interface Props {
+  isHome?: boolean;
+}
+const { isHome = false } = Astro.props;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-group">
+      {isHome ? (
+        <button
+          type="button"
+          id="vitor-logo"
+          class="vitor-logo"
+          aria-expanded="true"
+          aria-controls="header-nav"
+          aria-label="Vitor — recolher ou expandir navegação"
+          title="Vitor Gomes"
+        >
+          <svg class="vitor-cursor" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z"></path>
+          </svg>
+          <span>itor</span>
+        </button>
+      ) : (
+        <a href="/" class="vitor-logo" aria-label="Vitor Gomes — início" title="Vitor Gomes">
+          <svg class="vitor-cursor" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z"></path>
+          </svg>
+          <span>itor</span>
+        </a>
+      )}
+
+      <nav id="header-nav" class="header-nav" aria-label="Navegação principal">
+        <a href="/#projetos" class="link-u"><Bi pt="Projetos" en="Projects" /></a>
+        <a href="/#trajetoria" class="link-u"><Bi pt="Trajetória" en="Experience" /></a>
+        <a href="/#certificados" class="link-u"><Bi pt="Certificados" en="Certificates" /></a>
+        <a href="/#contato" class="link-u"><Bi pt="Contato" en="Contact" /></a>
+      </nav>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" id="lang-toggle" class="ctrl-btn" aria-label="Alternar idioma / Switch language">
+        <span data-lang-label>EN</span>
+      </button>
+
+      <span class="ctrl-sep" aria-hidden="true"></span>
+
+      <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Alternar tema claro e escuro">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label">
+          <Bi pt="Escuro" en="Dark" />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="menu-mobile-btn"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Abrir menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile">
+    <a href="/#projetos"><Bi pt="Projetos" en="Projects" /></a>
+    <a href="/#trajetoria"><Bi pt="Trajetória" en="Experience" /></a>
+    <a href="/#certificados"><Bi pt="Certificados" en="Certificates" /></a>
+    <a href="/#contato"><Bi pt="Contato" en="Contact" /></a>
+  </nav>
+</header>

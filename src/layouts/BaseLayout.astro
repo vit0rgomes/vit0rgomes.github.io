@@ -1,0 +1,318 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+}
+
+const { title, description, isHome = false } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var savedTheme = localStorage.getItem('vg-theme');
+          root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+          var savedLang = localStorage.getItem('vg-lang');
+          var lang = savedLang === 'en' ? 'en' : 'pt';
+          root.dataset.lang = lang;
+          root.lang = lang === 'en' ? 'en' : 'pt-BR';
+        } catch (e) {
+          root.dataset.theme = 'light';
+          root.dataset.lang = 'pt';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <Header isHome={isHome} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        function syncThemeUI() {
+          var isDark = document.documentElement.dataset.theme === 'dark';
+          var sun = document.querySelector('.theme-icon-sun');
+          var moon = document.querySelector('.theme-icon-moon');
+          if (sun && moon) {
+            sun.style.display = isDark ? 'block' : 'none';
+            moon.style.display = isDark ? 'none' : 'block';
+          }
+          var label = document.querySelector('.theme-label');
+          if (label) {
+            var pt = label.querySelector('[data-i18n="pt"]');
+            var en = label.querySelector('[data-i18n="en"]');
+            if (pt) pt.textContent = isDark ? 'Claro' : 'Escuro';
+            if (en) en.textContent = isDark ? 'Light' : 'Dark';
+          }
+        }
+
+        function syncLangUI() {
+          var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
+          document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+          var langLabel = document.querySelector('[data-lang-label]');
+          if (langLabel) langLabel.textContent = lang === 'en' ? 'PT' : 'EN';
+        }
+
+        // Preservar tema e idioma entre View Transitions
+        document.addEventListener('astro:before-swap', function (ev) {
+          ev.newDocument.documentElement.dataset.theme = document.documentElement.dataset.theme || 'light';
+          ev.newDocument.documentElement.dataset.lang = document.documentElement.dataset.lang || 'pt';
+          ev.newDocument.documentElement.lang = document.documentElement.lang || 'pt-BR';
+        });
+
+        var heroCleanup = null;
+
+        function initHeroCanvas() {
+          if (heroCleanup) {
+            heroCleanup();
+            heroCleanup = null;
+          }
+          var canvas = document.getElementById('hero-canvas');
+          var section = document.getElementById('hero-section');
+          if (!canvas || !section) return;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          var width = 0;
+          var height = 0;
+          var mouse = { x: -999, y: -999, active: false };
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          function resize() {
+            var rect = section.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = rect.width;
+            height = rect.height;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            draw();
+          }
+
+          function draw() {
+            if (!width || !height) return;
+            ctx.clearRect(0, 0, width, height);
+            var styles = getComputedStyle(document.documentElement);
+            var dotColor = styles.getPropertyValue('--dot-color').trim();
+            var accentRGB = styles.getPropertyValue('--dot-accent-rgb').trim();
+            var gap = 20;
+
+            for (var y = gap / 2; y < height; y += gap) {
+              for (var x = gap / 2; x < width; x += gap) {
+                var dx = x - mouse.x;
+                var dy = y - mouse.y;
+                var dist = Math.hypot(dx, dy);
+                if (!reduced && mouse.active && dist < 110) {
+                  var f = 1 - dist / 110;
+                  var px = x + (dx / (dist || 1)) * f * 5;
+                  var py = y + (dy / (dist || 1)) * f * 5;
+                  ctx.fillStyle = 'rgba(' + accentRGB + ', ' + (0.2 + f * 0.45).toFixed(2) + ')';
+                  ctx.beginPath();
+                  ctx.arc(px, py, 1.25 + f * 1.15, 0, Math.PI * 2);
+                  ctx.fill();
+                } else {
+                  ctx.fillStyle = dotColor;
+                  ctx.beginPath();
+                  ctx.arc(x, y, 1.15, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            }
+          }
+
+          function onMove(e) {
+            var r = section.getBoundingClientRect();
+            mouse.x = e.clientX - r.left;
+            mouse.y = e.clientY - r.top;
+            mouse.active = true;
+            draw();
+          }
+
+          function onLeave() {
+            mouse.active = false;
+            draw();
+          }
+
+          var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+          if (ro) ro.observe(section);
+          section.addEventListener('mousemove', onMove);
+          section.addEventListener('mouseleave', onLeave);
+          window.addEventListener('vg-theme-changed', draw);
+
+          resize();
+
+          heroCleanup = function () {
+            if (ro) ro.disconnect();
+            section.removeEventListener('mousemove', onMove);
+            section.removeEventListener('mouseleave', onLeave);
+            window.removeEventListener('vg-theme-changed', draw);
+          };
+        }
+
+        function initPage() {
+          syncThemeUI();
+          syncLangUI();
+
+          // Toggle de tema
+          var themeBtn = document.getElementById('theme-toggle');
+          if (themeBtn && !themeBtn.dataset.bound) {
+            themeBtn.dataset.bound = '1';
+            themeBtn.addEventListener('click', function () {
+              var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+              document.documentElement.dataset.theme = next;
+              try { localStorage.setItem('vg-theme', next); } catch (e) {}
+              syncThemeUI();
+              window.dispatchEvent(new Event('vg-theme-changed'));
+            });
+          }
+
+          // Toggle de idioma
+          var langBtn = document.getElementById('lang-toggle');
+          if (langBtn && !langBtn.dataset.bound) {
+            langBtn.dataset.bound = '1';
+            langBtn.addEventListener('click', function () {
+              var next = document.documentElement.dataset.lang === 'en' ? 'pt' : 'en';
+              document.documentElement.dataset.lang = next;
+              try { localStorage.setItem('vg-lang', next); } catch (e) {}
+              syncLangUI();
+            });
+          }
+
+          // Logo "Vitor" na Home: recolhe / expande links com rotação do cursor
+          var logoBtn = document.querySelector('button#vitor-logo');
+          var navEl = document.getElementById('header-nav');
+          if (logoBtn && navEl && !logoBtn.dataset.bound) {
+            logoBtn.dataset.bound = '1';
+            logoBtn.addEventListener('click', function () {
+              var collapsed = navEl.classList.toggle('is-collapsed');
+              logoBtn.classList.toggle('is-collapsed', collapsed);
+              logoBtn.setAttribute('aria-expanded', String(!collapsed));
+            });
+          }
+
+          // Menu mobile
+          var mobileBtn = document.getElementById('mobile-menu-btn');
+          var mobileDrawer = document.getElementById('mobile-drawer');
+          if (mobileBtn && mobileDrawer && !mobileBtn.dataset.bound) {
+            mobileBtn.dataset.bound = '1';
+            mobileBtn.addEventListener('click', function () {
+              var open = mobileDrawer.classList.toggle('is-open');
+              mobileBtn.setAttribute('aria-expanded', String(open));
+            });
+            mobileDrawer.querySelectorAll('a').forEach(function (link) {
+              link.addEventListener('click', function () {
+                mobileDrawer.classList.remove('is-open');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+              });
+            });
+          }
+
+          // Vitrine: filtro textual + "Mostrar todos os 8 projetos"
+          var filterBtns = document.querySelectorAll('[data-filter]');
+          var projectRows = document.querySelectorAll('[data-project-row]');
+          var showMoreBtn = document.getElementById('show-more-projects');
+          var showAll = false;
+          var activeFilter = 'all';
+
+          function applyProjectFilter() {
+            var hiddenExtras = 0;
+            projectRows.forEach(function (row) {
+              var cat = row.getAttribute('data-cat');
+              var isFeatured = row.getAttribute('data-featured') === 'true';
+              var matchesCat = activeFilter === 'all' || cat === activeFilter;
+              var visible = matchesCat && (activeFilter !== 'all' || showAll || isFeatured);
+              row.classList.toggle('is-hidden', !visible);
+              if (activeFilter === 'all' && !isFeatured && !showAll) hiddenExtras++;
+            });
+            if (showMoreBtn) {
+              showMoreBtn.style.display = activeFilter === 'all' ? 'inline-flex' : 'none';
+              var ptSpan = showMoreBtn.querySelector('[data-i18n="pt"]');
+              var enSpan = showMoreBtn.querySelector('[data-i18n="en"]');
+              if (showAll) {
+                if (ptSpan) ptSpan.textContent = 'Mostrar apenas os 5 destaques';
+                if (enSpan) enSpan.textContent = 'Show only 5 featured projects';
+              } else {
+                if (ptSpan) ptSpan.textContent = 'Mostrar todos os 8 projetos';
+                if (enSpan) enSpan.textContent = 'Show all 8 projects';
+              }
+            }
+          }
+
+          if (filterBtns.length && projectRows.length) {
+            filterBtns.forEach(function (btn) {
+              if (btn.dataset.bound) return;
+              btn.dataset.bound = '1';
+              btn.addEventListener('click', function () {
+                activeFilter = btn.getAttribute('data-filter') || 'all';
+                filterBtns.forEach(function (b) {
+                  b.classList.toggle('is-active', b === btn);
+                });
+                applyProjectFilter();
+              });
+            });
+            if (showMoreBtn && !showMoreBtn.dataset.bound) {
+              showMoreBtn.dataset.bound = '1';
+              showMoreBtn.addEventListener('click', function () {
+                showAll = !showAll;
+                applyProjectFilter();
+              });
+            }
+            applyProjectFilter();
+          }
+
+          // Copiar e-mail em 1 clique
+          var copyBtn = document.getElementById('copy-email-btn');
+          if (copyBtn && !copyBtn.dataset.bound) {
+            copyBtn.dataset.bound = '1';
+            copyBtn.addEventListener('click', function () {
+              var email = copyBtn.getAttribute('data-email') || '';
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(function () {
+                  copyBtn.classList.add('is-copied');
+                  var pt = copyBtn.querySelector('[data-i18n="pt"]');
+                  var en = copyBtn.querySelector('[data-i18n="en"]');
+                  if (pt) pt.textContent = 'Copiado';
+                  if (en) en.textContent = 'Copied';
+                  setTimeout(function () {
+                    copyBtn.classList.remove('is-copied');
+                    if (pt) pt.textContent = 'Copiar e-mail';
+                    if (en) en.textContent = 'Copy email';
+                  }, 1800);
+                });
+              }
+            });
+          }
+
+          initHeroCanvas();
+        }
+
+        document.addEventListener('astro:page-load', initPage);
+      })();
+    </script>
+  </body>
+</html>

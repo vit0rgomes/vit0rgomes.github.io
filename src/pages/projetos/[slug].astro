@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Bi from '../../components/Bi.astro';
+import ProjectDiagram from '../../components/ProjectDiagram.astro';
+import { PROJECTS, CATEGORY_LABELS, type ProjectItem } from '../../data/projects';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length],
+      next: PROJECTS[(index + 1) % PROJECTS.length],
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  prev: ProjectItem;
+  next: ProjectItem;
+}
+
+const { project, prev, next } = Astro.props;
+---
+<BaseLayout
+  title={`${project.title.pt} — Vitor Fernandes Gomes`}
+  description={project.summary.pt}
+  isHome={false}
+>
+  <article>
+    <header class="case-header">
+      <div class="container">
+        <a href="/#projetos" class="case-back link-u">
+          <span aria-hidden="true">←</span>
+          <Bi pt="Voltar para vitrine" en="Back to showcase" />
+        </a>
+
+        <p class="case-meta">
+          {project.year} · <Bi pt={CATEGORY_LABELS[project.category].pt} en={CATEGORY_LABELS[project.category].en} /> · <Bi pt={project.context.pt} en={project.context.en} />
+        </p>
+
+        <h1 class="case-title">
+          <Bi pt={project.title.pt} en={project.title.en} />
+        </h1>
+
+        <p class="case-summary">
+          <Bi pt={project.summary.pt} en={project.summary.en} />
+        </p>
+
+        {project.links.length > 0 && (
+          <div class="case-links">
+            {project.links.map((link) => (
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-u"
+              >
+                <Bi pt={link.label.pt} en={link.label.en} />
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <div class="case-diagram-frame">
+          <ProjectDiagram type={project.diagramType} compact={false} />
+        </div>
+      </div>
+    </header>
+
+    <div class="container case-body">
+      <div>
+        <section class="case-section">
+          <h2><Bi pt="Contexto e problema" en="Context & problem" /></h2>
+          <p><Bi pt={project.problem.pt} en={project.problem.en} /></p>
+        </section>
+
+        <section class="case-section">
+          <h2><Bi pt="Abordagem e arquitetura" en="Approach & architecture" /></h2>
+          <ul class="case-list">
+            {project.approach.map((step) => (
+              <li><Bi pt={step.pt} en={step.en} /></li>
+            ))}
+          </ul>
+
+          {project.codeSnippet && (
+            <div class="code-block">
+              <div class="code-head">
+                <Bi pt={project.codeSnippet.label.pt} en={project.codeSnippet.label.en} />
+              </div>
+              <pre><code class={`language-${project.codeSnippet.language}`}>{project.codeSnippet.content}</code></pre>
+            </div>
+          )}
+        </section>
+
+        <section class="case-section">
+          <h2><Bi pt="Resultados e aprendizados" en="Outcomes & takeaways" /></h2>
+          <ul class="case-list">
+            {project.outcomes.map((out) => (
+              <li><Bi pt={out.pt} en={out.en} /></li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <aside class="case-aside" aria-label="Ficha do projeto">
+        <div class="case-aside-block">
+          <p class="case-aside-label"><Bi pt="Período" en="Timeline" /></p>
+          <p class="case-aside-value mono">{project.year}</p>
+        </div>
+
+        <div class="case-aside-block">
+          <p class="case-aside-label"><Bi pt="Contexto" en="Context" /></p>
+          <p class="case-aside-value">
+            <Bi pt={project.context.pt} en={project.context.en} />
+          </p>
+        </div>
+
+        <div class="case-aside-block">
+          <p class="case-aside-label"><Bi pt="Tecnologias" en="Technologies" /></p>
+          <p class="case-aside-value">{project.stack.join(' · ')}</p>
+        </div>
+
+        {project.links.length > 0 && (
+          <div class="case-aside-block">
+            <p class="case-aside-label"><Bi pt="Links" en="Links" /></p>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; align-items:flex-start;">
+              {project.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-u"
+                  style="color: var(--accent); font-size:0.84rem;"
+                >
+                  <Bi pt={link.label.pt} en={link.label.en} /> ↗
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+
+    <div class="container">
+      <nav class="case-pager" aria-label="Navegação entre projetos">
+        <a href={`/projetos/${prev.slug}/`} class="pager-link">
+          <span class="pager-dir">← <Bi pt="Projeto anterior" en="Previous project" /></span>
+          <span class="pager-title"><Bi pt={prev.title.pt} en={prev.title.en} /></span>
+        </a>
+        <a href={`/projetos/${next.slug}/`} class="pager-link is-next">
+          <span class="pager-dir"><Bi pt="Próximo projeto" en="Next project" /> →</span>
+          <span class="pager-title"><Bi pt={next.title.pt} en={next.title.en} /></span>
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
