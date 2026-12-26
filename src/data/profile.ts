@@ -39,8 +39,8 @@ export const PROFILE = {
   github: 'https://github.com/vit0rgomes',
   cvUrl: '/cv/Curriculo_Vitor_Dados.pdf',
   roleLine: {
-    pt: 'Estagiário de Inovação e Dados na MRS Logística · Graduando em Ciência da Computação na UFJF',
-    en: 'Innovation & Data Intern at MRS Logística · Computer Science Undergraduate at UFJF',
+    pt: 'Cientista de Dados · Analista de Dados · IA Aplicada',
+    en: 'Data Scientist · Data Analyst · Applied AI',
   },
   heroIntro: {
     pt: 'Trabalho na interseção entre análise de dados, automação e inteligência artificial aplicada — da modelagem em SQL e Python à construção de painéis executivos e agentes em produção.',

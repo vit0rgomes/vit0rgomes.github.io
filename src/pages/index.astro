@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Bi from '../components/Bi.astro';
 import ProjectDiagram from '../components/ProjectDiagram.astro';
 import InstitutionIcon from '../components/InstitutionIcon.astro';
+import SectionDivider from '../components/SectionDivider.astro';
 import {
   PROFILE,
   EXPERIENCE,
@@ -106,8 +107,10 @@ const homeProjects = PROJECTS.slice(0, 4);
     </div>
   </section>
 
+  <SectionDivider />
+
   <!-- 3. EXPERIÊNCIA com linha do tempo vertical na mesma estética -->
-  <section id="experiencia" class="section section-border">
+  <section id="experiencia" class="section">
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
@@ -154,8 +157,10 @@ const homeProjects = PROJECTS.slice(0, 4);
     </div>
   </section>
 
+  <SectionDivider flip={true} />
+
   <!-- 4. CERTIFICADOS -->
-  <section id="certificados" class="section section-border">
+  <section id="certificados" class="section">
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
@@ -169,40 +174,59 @@ const homeProjects = PROJECTS.slice(0, 4);
       </div>
 
       <div class="cert-list">
-        {CERTIFICATES.map((cert, i) => (
-          <div class="cert-row" data-reveal style={`--delay: ${Math.min(i, 4) * 45}ms;`}>
-            <div class="cert-left">
-              <span class="cert-icon" title={cert.issuer}>
-                <InstitutionIcon name={cert.institutionKey} />
+        {CERTIFICATES.map((cert, i) =>
+          cert.url ? (
+            <a
+              href={cert.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-row is-clickable"
+              data-reveal
+              style={`--delay: ${Math.min(i, 4) * 45}ms;`}
+            >
+              <div class="cert-left">
+                <span class="cert-icon" title={cert.issuer}>
+                  <InstitutionIcon name={cert.institutionKey} />
+                </span>
+                <span class="cert-title">
+                  <Bi pt={cert.title.pt} en={cert.title.en} />
+                </span>
+              </div>
+              <span class="cert-meta">
+                <span>{cert.issuer}</span>
+                <span>
+                  <Bi pt={cert.date.pt} en={cert.date.en} />
+                </span>
+                <span class="cert-arrow" aria-hidden="true">↗</span>
               </span>
-              <span class="cert-title">
-                <Bi pt={cert.title.pt} en={cert.title.en} />
+            </a>
+          ) : (
+            <div class="cert-row" data-reveal style={`--delay: ${Math.min(i, 4) * 45}ms;`}>
+              <div class="cert-left">
+                <span class="cert-icon" title={cert.issuer}>
+                  <InstitutionIcon name={cert.institutionKey} />
+                </span>
+                <span class="cert-title">
+                  <Bi pt={cert.title.pt} en={cert.title.en} />
+                </span>
+              </div>
+              <span class="cert-meta">
+                <span>{cert.issuer}</span>
+                <span>
+                  <Bi pt={cert.date.pt} en={cert.date.en} />
+                </span>
               </span>
             </div>
-            <span class="cert-meta">
-              <span>{cert.issuer}</span>
-              <span>
-                <Bi pt={cert.date.pt} en={cert.date.en} />
-              </span>
-              {cert.url && (
-                <a
-                  href={cert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="cert-link link-u"
-                >
-                  <Bi pt="Abrir ↗" en="View ↗" />
-                </a>
-              )}
-            </span>
-          </div>
-        ))}
+          )
+        )}
       </div>
     </div>
   </section>
 
+  <SectionDivider />
+
   <!-- 5. PROJETOS (seleção na Home + link para página completa /projetos/) -->
-  <section id="projetos" class="section section-border">
+  <section id="projetos" class="section">
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
@@ -258,8 +282,10 @@ const homeProjects = PROJECTS.slice(0, 4);
     </div>
   </section>
 
+  <SectionDivider flip={true} />
+
   <!-- 6. CONTATO -->
-  <section id="contato" class="section section-border">
+  <section id="contato" class="section">
     <div class="container contact-grid" data-reveal>
       <div>
         <p class="section-label">
