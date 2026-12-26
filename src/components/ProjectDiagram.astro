@@ -7,58 +7,57 @@ interface Props {
 }
 
 const { type, compact = false } = Astro.props;
-const vb = compact ? '0 0 240 104' : '0 0 560 220';
+const vb = compact ? '0 0 260 132' : '0 0 560 220';
 const uid = `${type}-${compact ? 'c' : 'f'}`;
 ---
 {type === 'delivery-agent' && (
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <path id={`p-${uid}-ok`} d="M16,74 C66,74 74,26 120,26 C166,26 174,74 224,74" stroke="var(--rule-strong)" stroke-width="1.5" />
-        <path d="M16,74 C66,74 84,50 120,26" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" class="diag-flow" stroke-dasharray="6 8" />
-        <path d="M120,26 C158,44 176,74 224,74" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 6" class="diag-flow-slow" />
-        <path id={`p-${uid}-blk`} d="M16,74 C62,74 82,82 118,86" stroke="var(--rule)" stroke-width="1.1" stroke-dasharray="2 3" />
-        <circle cx="16" cy="74" r="3.8" fill="currentColor" />
-        <circle cx="120" cy="26" r="5" fill="var(--accent)" class="diag-pulse" />
-        <circle cx="224" cy="74" r="3.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" />
-        <circle r="3.2" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto">
-            <mpath href={`#p-${uid}-ok`} />
-          </animateMotion>
-        </circle>
-        <circle r="2.2" fill="var(--muted)" opacity="0.65" class="diag-motion">
-          <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite">
-            <mpath href={`#p-${uid}-blk`} />
-          </animateMotion>
-        </circle>
+        <line x1="16" y1="66" x2="244" y2="66" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4" />
+        <rect x="116" y="22" width="24" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+        <text x="128" y="16" text-anchor="middle" font-size="9" fill="var(--accent)" font-family="var(--font-mono)">filtro</text>
+
+        <g class="diag-item-pass">
+          <rect x="16" y="34" width="28" height="14" rx="4" fill="var(--accent)" />
+        </g>
+        <g class="diag-item-block-1">
+          <rect x="16" y="60" width="28" height="14" rx="4" fill="var(--muted)" />
+          <path d="M26 63l8 8M34 63l-8 8" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+        <g class="diag-item-block-2">
+          <rect x="16" y="84" width="28" height="14" rx="4" fill="var(--muted)" opacity="0.7" />
+          <path d="M26 87l8 8M34 87l-8 8" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+
+        <circle cx="232" cy="41" r="10" fill="var(--accent-soft)" class="diag-pulse-ring" />
+        <path d="M227 41l3.5 3.5 6.5-7" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="232" y="114" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--font-mono)">seguro</text>
       </>
     ) : (
       <>
-        <path id={`p-${uid}-ok`} d="M44,148 C154,148 180,58 280,58 C380,58 406,148 516,148" stroke="var(--rule-strong)" stroke-width="1.5" />
-        <path d="M44,148 C134,148 190,94 280,58" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" class="diag-flow" stroke-dasharray="8 10" />
-        <path d="M280,58 C372,88 424,148 516,148" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="6 8" class="diag-flow-slow" />
-        <path id={`p-${uid}-alt`} d="M148,148 C196,178 242,182 280,182 C318,182 364,178 412,148" stroke="var(--rule-strong)" stroke-width="1.2" stroke-dasharray="4 5" />
-        <circle cx="44" cy="148" r="7" fill="currentColor" />
-        <circle cx="148" cy="148" r="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" />
-        <circle cx="280" cy="58" r="14" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="280" cy="58" r="8" fill="var(--accent)" />
-        <circle cx="412" cy="148" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="1.8" />
-        <circle cx="516" cy="148" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="2" />
-        <circle r="4.5" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="4.2s" repeatCount="indefinite">
-            <mpath href={`#p-${uid}-ok`} />
-          </animateMotion>
-        </circle>
-        <circle r="3" fill="var(--muted)" opacity="0.7" class="diag-motion">
-          <animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite">
-            <mpath href={`#p-${uid}-alt`} />
-          </animateMotion>
-        </circle>
-        <text x="44" y="182" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">query</text>
-        <text x="148" y="128" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">Pydantic</text>
-        <text x="280" y="30" text-anchor="middle" font-size="13" fill="var(--accent)" font-family="var(--font-mono)">safety_filter</text>
-        <text x="412" y="128" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">SLA</text>
-        <text x="516" y="182" text-anchor="end" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">ranking</text>
+        <line x1="40" y1="110" x2="520" y2="110" stroke="var(--rule)" stroke-dasharray="4 6" />
+        <rect x="242" y="34" width="76" height="152" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+        <text x="280" y="22" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">safety_filter</text>
+
+        <g class="diag-item-pass-full">
+          <rect x="46" y="56" width="84" height="28" rx="6" fill="var(--accent)" />
+          <text x="88" y="74" text-anchor="middle" font-size="11" fill="#FFFFFF" font-family="var(--font-mono)">safe</text>
+        </g>
+        <g class="diag-item-block-1-full">
+          <rect x="46" y="102" width="84" height="28" rx="6" fill="var(--muted)" />
+          <text x="88" y="120" text-anchor="middle" font-size="11" fill="var(--bg)" font-family="var(--font-mono)">glúten ×</text>
+        </g>
+        <g class="diag-item-block-2-full">
+          <rect x="46" y="148" width="84" height="28" rx="6" fill="var(--muted)" opacity="0.8" />
+          <text x="88" y="166" text-anchor="middle" font-size="11" fill="var(--bg)" font-family="var(--font-mono)">alérgeno ×</text>
+        </g>
+
+        <circle cx="482" cy="70" r="18" fill="var(--accent-soft)" class="diag-pulse-ring" />
+        <path d="M474 70l6 6 11-12" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="482" y="114" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">ranking</text>
+        <text x="72" y="204" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">Pydantic intent</text>
+        <text x="482" y="204" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">output validado</text>
       </>
     )}
   </svg>
@@ -68,55 +67,60 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <path id={`p-${uid}-1`} d="M18,28 C78,28 76,52 120,52" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
-        <path id={`p-${uid}-2`} d="M18,52 C68,52 80,52 120,52" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 6" class="diag-flow" />
-        <path id={`p-${uid}-3`} d="M18,76 C78,76 76,52 120,52" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
-        <path id={`p-${uid}-o1`} d="M120,52 C164,52 164,34 222,34" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 6" class="diag-flow" />
-        <path id={`p-${uid}-o2`} d="M120,52 C164,52 164,72 222,72" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
-        <circle cx="120" cy="52" r="10" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4" class="diag-spin" style="transform-origin: 120px 52px;" />
-        <circle cx="120" cy="52" r="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8" />
-        <circle cx="222" cy="34" r="3.5" fill="var(--accent)" class="diag-pulse" />
-        <circle cx="222" cy="72" r="3.5" fill="currentColor" />
-        <circle r="2.6" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href={`#p-${uid}-2`} /></animateMotion>
-        </circle>
-        <circle r="2.4" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite"><mpath href={`#p-${uid}-o1`} /></animateMotion>
-        </circle>
+        <path d="M18,36 C68,36 74,66 112,66" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
+        <path d="M18,66 L112,66" stroke="var(--accent)" stroke-width="1.7" stroke-dasharray="5 6" class="diag-flow" />
+        <path d="M18,96 C68,96 74,66 112,66" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
+        <path d="M112,66 C146,66 146,42 178,42" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 5" class="diag-flow" />
+        <path d="M112,66 C146,66 146,92 178,92" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
+
+        <circle cx="112" cy="66" r="16" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 5" class="diag-spin" style="transform-origin: 112px 66px;" />
+        <circle cx="112" cy="66" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8" />
+        <circle cx="112" cy="66" r="2.5" fill="var(--accent)" class="diag-pulse" />
+
+        <rect x="180" y="20" width="66" height="42" rx="6" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.1" />
+        <rect x="188" y="30" width="38" height="4" rx="2" fill="var(--accent)" class="diag-chat-1" />
+        <rect x="188" y="39" width="48" height="4" rx="2" fill="var(--rule-strong)" class="diag-chat-2" />
+        <rect x="188" y="48" width="28" height="4" rx="2" fill="var(--rule-strong)" class="diag-chat-3" />
+
+        <rect x="180" y="70" width="66" height="44" rx="6" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.1" />
+        <rect x="192" y="92" width="8" height="16" rx="1.5" fill="var(--muted)" class="diag-bar-1" />
+        <rect x="206" y="84" width="8" height="24" rx="1.5" fill="var(--accent)" class="diag-bar-3" />
+        <rect x="220" y="78" width="8" height="30" rx="1.5" fill="currentColor" class="diag-bar-4" />
+        <text x="18" y="26" font-size="8.5" fill="var(--muted)" font-family="var(--font-mono)">SQL</text>
+        <text x="18" y="114" font-size="8.5" fill="var(--muted)" font-family="var(--font-mono)">docs</text>
       </>
     ) : (
       <>
-        <path id={`p-${uid}-1`} d="M52,58 C165,58 178,110 276,110" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 7" class="diag-flow-slow" />
-        <path id={`p-${uid}-2`} d="M52,110 C150,110 185,110 276,110" stroke="var(--accent)" stroke-width="2.1" stroke-dasharray="7 8" class="diag-flow" />
-        <path id={`p-${uid}-3`} d="M52,162 C165,162 178,110 276,110" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 7" class="diag-flow-slow" />
-        <path id={`p-${uid}-o1`} d="M276,110 C372,110 384,68 498,68" stroke="var(--accent)" stroke-width="2.1" stroke-dasharray="7 8" class="diag-flow" />
-        <path id={`p-${uid}-o2`} d="M276,110 C372,110 384,152 498,152" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 7" class="diag-flow-slow" />
+        <path d="M52,58 C156,58 172,110 264,110" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 7" class="diag-flow-slow" />
+        <path d="M52,110 L264,110" stroke="var(--accent)" stroke-width="2.1" stroke-dasharray="7 8" class="diag-flow" />
+        <path d="M52,162 C156,162 172,110 264,110" stroke="var(--rule-strong)" stroke-width="1.5" stroke-dasharray="6 7" class="diag-flow-slow" />
+        <path d="M264,110 C328,110 332,62 396,62" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 7" class="diag-flow" />
+        <path d="M264,110 C328,110 332,158 396,158" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 7" class="diag-flow-slow" />
+
         <circle cx="52" cy="58" r="5" fill="var(--muted)" />
-        <circle cx="52" cy="110" r="6" fill="var(--accent)" />
+        <circle cx="52" cy="110" r="6" fill="var(--accent)" class="diag-pulse" />
         <circle cx="52" cy="162" r="5" fill="var(--muted)" />
-        <circle cx="276" cy="110" r="24" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 6" class="diag-spin" style="transform-origin: 276px 110px;" />
-        <circle cx="276" cy="110" r="14" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" />
-        <circle cx="276" cy="110" r="4" fill="var(--accent)" class="diag-pulse" />
-        <circle cx="498" cy="68" r="6" fill="var(--accent)" />
-        <circle cx="498" cy="152" r="6" fill="currentColor" />
-        <circle r="3.8" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href={`#p-${uid}-1`} /></animateMotion>
-        </circle>
-        <circle r="3.8" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.9s" begin="0.8s" repeatCount="indefinite"><mpath href={`#p-${uid}-2`} /></animateMotion>
-        </circle>
-        <circle r="3.8" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite"><mpath href={`#p-${uid}-o1`} /></animateMotion>
-        </circle>
-        <circle r="3.4" fill="currentColor" class="diag-motion">
-          <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href={`#p-${uid}-o2`} /></animateMotion>
-        </circle>
+        <circle cx="264" cy="110" r="28" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5 6" class="diag-spin" style="transform-origin: 264px 110px;" />
+        <circle cx="264" cy="110" r="14" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" />
+        <circle cx="264" cy="110" r="4.5" fill="var(--accent)" class="diag-pulse" />
+
+        <rect x="400" y="28" width="128" height="68" rx="10" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <rect x="416" y="44" width="76" height="6" rx="3" fill="var(--accent)" class="diag-chat-1" />
+        <rect x="416" y="58" width="96" height="6" rx="3" fill="var(--rule-strong)" class="diag-chat-2" />
+        <rect x="416" y="72" width="58" height="6" rx="3" fill="var(--rule-strong)" class="diag-chat-3" />
+
+        <rect x="400" y="118" width="128" height="74" rx="10" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <rect x="422" y="156" width="14" height="24" rx="2" fill="var(--muted)" class="diag-bar-1" />
+        <rect x="446" y="142" width="14" height="38" rx="2" fill="var(--accent)" class="diag-bar-3" />
+        <rect x="470" y="132" width="14" height="48" rx="2" fill="currentColor" class="diag-bar-4" />
+        <rect x="494" y="126" width="14" height="54" rx="2" fill="var(--accent)" class="diag-bar-5" />
+
         <text x="52" y="40" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">SharePoint</text>
         <text x="52" y="92" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">SQL</text>
         <text x="52" y="186" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">Excel</text>
-        <text x="276" y="154" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Automate</text>
-        <text x="498" y="48" text-anchor="end" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">Copilot Agent</text>
-        <text x="498" y="178" text-anchor="end" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Power BI</text>
+        <text x="264" y="158" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Automate</text>
+        <text x="464" y="18" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">Copilot Agent</text>
+        <text x="464" y="209" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Power BI</text>
       </>
     )}
   </svg>
@@ -126,50 +130,60 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <path d="M22,26 C78,26 78,52 120,52" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
-        <path id={`p-${uid}-m`} d="M22,52 C68,52 82,52 120,52" stroke="var(--accent)" stroke-width="1.8" />
-        <path d="M22,78 C78,78 78,52 120,52" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
-        <path id={`p-${uid}-o`} d="M120,52 C164,52 170,32 220,52" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 5" class="diag-flow" />
-        <circle cx="22" cy="26" r="2.8" fill="var(--muted)" />
-        <circle cx="22" cy="52" r="3.4" fill="var(--accent)" />
-        <circle cx="22" cy="78" r="2.8" fill="var(--muted)" />
-        <circle cx="120" cy="52" r="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
-        <circle cx="117" cy="49" r="1.7" fill="var(--accent)" class="diag-pulse" />
-        <circle cx="123" cy="55" r="1.7" fill="currentColor" class="diag-pulse-delay" />
-        <circle cx="220" cy="52" r="4" fill="currentColor" />
-        <circle r="2.5" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href={`#p-${uid}-m`} /></animateMotion>
-        </circle>
-        <circle r="2.5" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href={`#p-${uid}-o`} /></animateMotion>
-        </circle>
+        <rect x="16" y="26" width="46" height="78" rx="6" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.2" />
+        <rect x="23" y="38" width="32" height="10" rx="2" class="diag-chunk-1" />
+        <rect x="23" y="56" width="32" height="10" rx="2" class="diag-chunk-2" />
+        <rect x="23" y="74" width="32" height="10" rx="2" class="diag-chunk-3" />
+
+        <path d="M62,65 L100,65" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" class="diag-flow" />
+
+        <circle cx="132" cy="65" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+        <circle cx="122" cy="54" r="3" fill="var(--muted)" />
+        <circle cx="142" cy="58" r="3.5" fill="var(--accent)" class="diag-pulse" />
+        <circle cx="126" cy="76" r="3.2" fill="currentColor" />
+        <circle cx="144" cy="75" r="3" fill="var(--accent)" class="diag-pulse-delay" />
+        <g class="diag-lens-dot">
+          <circle cx="124" cy="62" r="9" stroke="var(--accent)" stroke-width="1.4" />
+        </g>
+
+        <path d="M160,65 L186,65" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" class="diag-flow" />
+
+        <rect x="188" y="38" width="58" height="54" rx="6" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.2" />
+        <rect x="196" y="50" width="38" height="4" rx="2" fill="var(--accent)" class="diag-chat-1" />
+        <rect x="196" y="61" width="42" height="4" rx="2" fill="var(--rule-strong)" class="diag-chat-2" />
+        <rect x="196" y="72" width="28" height="4" rx="2" fill="var(--rule-strong)" class="diag-chat-3" />
+        <text x="39" y="118" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--font-mono)">PDF</text>
+        <text x="132" y="118" text-anchor="middle" font-size="9" fill="var(--accent)" font-family="var(--font-mono)">vetores</text>
+        <text x="217" y="118" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--font-mono)">Ollama</text>
       </>
     ) : (
       <>
-        <path d="M52,54 C140,54 156,110 248,110" stroke="var(--rule-strong)" stroke-width="1.4" stroke-dasharray="5 6" class="diag-flow-slow" />
-        <path id={`p-${uid}-m`} d="M52,110 C130,110 175,110 248,110" stroke="var(--accent)" stroke-width="2" />
-        <path d="M52,166 C140,166 156,110 248,110" stroke="var(--rule-strong)" stroke-width="1.4" stroke-dasharray="5 6" class="diag-flow-slow" />
-        <path id={`p-${uid}-o`} d="M248,110 C320,110 340,74 390,94 C430,110 448,110 506,110" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="7 7" class="diag-flow" />
-        <circle cx="52" cy="54" r="5" fill="var(--muted)" />
-        <circle cx="52" cy="110" r="6" fill="var(--accent)" />
-        <circle cx="52" cy="166" r="5" fill="var(--muted)" />
-        <circle cx="248" cy="110" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
-        <circle cx="236" cy="100" r="3" fill="currentColor" class="diag-pulse" />
-        <circle cx="258" cy="105" r="3.6" fill="var(--accent)" class="diag-pulse-delay" />
-        <circle cx="243" cy="122" r="3.2" fill="var(--accent)" class="diag-pulse" />
-        <circle cx="255" cy="120" r="2.6" fill="currentColor" class="diag-pulse-delay" />
-        <circle cx="390" cy="94" r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" />
-        <circle cx="506" cy="110" r="8" fill="currentColor" />
-        <circle r="3.8" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href={`#p-${uid}-m`} /></animateMotion>
-        </circle>
-        <circle r="3.8" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="3.4s" begin="1.1s" repeatCount="indefinite"><mpath href={`#p-${uid}-o`} /></animateMotion>
-        </circle>
-        <text x="52" y="36" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">PDFs</text>
-        <text x="248" y="162" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">ChromaDB (1024d)</text>
-        <text x="390" y="72" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">grounding</text>
-        <text x="506" y="142" text-anchor="end" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">llama3.2</text>
+        <rect x="44" y="42" width="96" height="132" rx="10" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.4" />
+        <rect x="58" y="60" width="68" height="18" rx="3" class="diag-chunk-1" />
+        <rect x="58" y="92" width="68" height="18" rx="3" class="diag-chunk-2" />
+        <rect x="58" y="124" width="68" height="18" rx="3" class="diag-chunk-3" />
+
+        <path d="M140,108 L224,108" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6" class="diag-flow" />
+
+        <circle cx="280" cy="108" r="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+        <circle cx="262" cy="88" r="4.5" fill="var(--muted)" />
+        <circle cx="300" cy="94" r="5.5" fill="var(--accent)" class="diag-pulse" />
+        <circle cx="270" cy="128" r="5" fill="currentColor" />
+        <circle cx="298" cy="124" r="4.8" fill="var(--accent)" class="diag-pulse-delay" />
+        <g class="diag-lens-dot">
+          <circle cx="270" cy="102" r="15" stroke="var(--accent)" stroke-width="1.8" />
+        </g>
+
+        <path d="M332,108 L398,108" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6" class="diag-flow" />
+
+        <rect x="402" y="54" width="118" height="108" rx="10" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.4" />
+        <rect x="420" y="78" width="76" height="6" rx="3" fill="var(--accent)" class="diag-chat-1" />
+        <rect x="420" y="98" width="84" height="6" rx="3" fill="var(--rule-strong)" class="diag-chat-2" />
+        <rect x="420" y="118" width="60" height="6" rx="3" fill="var(--rule-strong)" class="diag-chat-3" />
+
+        <text x="92" y="198" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">chunks PDF</text>
+        <text x="280" y="186" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">ChromaDB (1024d)</text>
+        <text x="461" y="186" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Ollama · llama3.2</text>
       </>
     )}
   </svg>
@@ -179,33 +193,32 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <line x1="16" y1="84" x2="224" y2="84" stroke="var(--rule-strong)" stroke-width="1.2" />
-        <path d="M16,78 C58,74 86,52 122,48 C158,44 182,28 222,18 L222,84 L16,84 Z" fill="var(--accent-soft)" />
-        <path id={`p-${uid}-c`} d="M16,78 C58,74 86,52 122,48 C158,44 182,28 222,18" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" />
-        <circle cx="222" cy="18" r="7" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="222" cy="18" r="4" fill="var(--accent)" />
-        <circle r="3.4" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.2" class="diag-motion">
-          <animateMotion dur="3.8s" repeatCount="indefinite"><mpath href={`#p-${uid}-c`} /></animateMotion>
-        </circle>
+        <line x1="20" y1="106" x2="240" y2="106" stroke="var(--rule-strong)" stroke-width="1.2" />
+        <rect x="34" y="78" width="22" height="28" rx="2" fill="var(--rule-strong)" class="diag-bar-1" />
+        <rect x="74" y="68" width="22" height="38" rx="2" fill="var(--rule-strong)" class="diag-bar-2" />
+        <rect x="114" y="54" width="22" height="52" rx="2" fill="var(--muted)" class="diag-bar-3" />
+        <rect x="154" y="42" width="22" height="64" rx="2" fill="currentColor" opacity="0.8" class="diag-bar-4" />
+        <rect x="194" y="28" width="22" height="78" rx="2" fill="var(--accent)" class="diag-bar-5" />
+        <path d="M45,76 C95,62 142,46 205,22" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" class="diag-draw-line" />
+        <text x="45" y="120" text-anchor="middle" font-size="8.5" fill="var(--muted)" font-family="var(--font-mono)">2015</text>
+        <text x="205" y="120" text-anchor="middle" font-size="8.5" fill="var(--accent)" font-family="var(--font-mono)">2021</text>
+        <text x="234" y="16" text-anchor="end" font-size="9" fill="var(--ink)" font-family="var(--font-mono)">R$ 99,73 bi</text>
       </>
     ) : (
       <>
-        <line x1="44" y1="176" x2="516" y2="176" stroke="var(--rule-strong)" stroke-width="1.2" />
-        <line x1="44" y1="126" x2="516" y2="126" stroke="var(--rule)" stroke-dasharray="3 5" />
-        <line x1="44" y1="76" x2="516" y2="76" stroke="var(--rule)" stroke-dasharray="3 5" />
-        <path d="M44,162 C126,158 188,128 264,116 C352,102 418,64 510,42 L510,176 L44,176 Z" fill="var(--accent-soft)" />
-        <path id={`p-${uid}-c`} d="M44,162 C126,158 188,128 264,116 C352,102 418,64 510,42" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
-        <circle cx="44" cy="162" r="5" fill="currentColor" />
-        <circle cx="264" cy="116" r="5" fill="currentColor" />
-        <circle cx="510" cy="42" r="12" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="510" cy="42" r="6.5" fill="var(--accent)" />
-        <circle r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.8" class="diag-motion">
-          <animateMotion dur="4.6s" repeatCount="indefinite"><mpath href={`#p-${uid}-c`} /></animateMotion>
-        </circle>
-        <text x="44" y="200" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">2015</text>
-        <text x="264" y="200" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">2018</text>
-        <text x="510" y="200" text-anchor="end" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">2021 · ~3× vs 2016</text>
-        <text x="502" y="24" text-anchor="end" font-size="13" fill="var(--ink)" font-family="var(--font-mono)">R$ 99,73 bi</text>
+        <line x1="48" y1="178" x2="512" y2="178" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <line x1="48" y1="126" x2="512" y2="126" stroke="var(--rule)" stroke-dasharray="3 5" />
+        <line x1="48" y1="74" x2="512" y2="74" stroke="var(--rule)" stroke-dasharray="3 5" />
+        <rect x="78" y="132" width="44" height="46" rx="4" fill="var(--rule-strong)" class="diag-bar-1" />
+        <rect x="166" y="116" width="44" height="62" rx="4" fill="var(--rule-strong)" class="diag-bar-2" />
+        <rect x="254" y="96" width="44" height="82" rx="4" fill="var(--muted)" class="diag-bar-3" />
+        <rect x="342" y="76" width="44" height="102" rx="4" fill="currentColor" opacity="0.82" class="diag-bar-4" />
+        <rect x="430" y="50" width="44" height="128" rx="4" fill="var(--accent)" class="diag-bar-5" />
+        <path d="M100,126 C188,104 294,76 452,40" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" class="diag-draw-line" />
+        <text x="100" y="200" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">2015</text>
+        <text x="276" y="200" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">2018</text>
+        <text x="452" y="200" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">2021 · ~3× vs 2016</text>
+        <text x="504" y="28" text-anchor="end" font-size="13" fill="var(--ink)" font-family="var(--font-mono)">R$ 99,73 bi</text>
       </>
     )}
   </svg>
@@ -215,31 +228,33 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <path id={`p-${uid}-d`} d="M16,66 C56,22 86,86 122,44 C156,12 184,74 224,36" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" />
-        <path d="M16,78 C64,58 92,70 128,62 C164,54 190,68 224,56" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 5" class="diag-flow-slow" />
-        <circle cx="80" cy="66" r="6" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle r="3.2" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="3.8s" repeatCount="indefinite"><mpath href={`#p-${uid}-d`} /></animateMotion>
-        </circle>
+        <line x1="20" y1="104" x2="240" y2="104" stroke="var(--rule-strong)" stroke-width="1.2" />
+        <path id={`p-${uid}-d`} d="M22,82 C58,28 90,94 128,44 C164,14 192,78 236,38" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+        <path d="M22,92 C66,68 96,82 132,72 C170,60 198,78 236,64" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.65" class="diag-flow-slow" />
+        <g class="diag-scan-x">
+          <line x1="34" y1="18" x2="34" y2="104" stroke="var(--accent)" stroke-width="1.2" opacity="0.6" />
+          <circle cx="34" cy="18" r="2.8" fill="var(--accent)" />
+        </g>
+        <circle cx="94" cy="78" r="6" fill="var(--accent-soft)" class="diag-pulse-ring" />
+        <circle cx="94" cy="78" r="3" fill="var(--accent)" />
+        <text x="94" y="120" text-anchor="middle" font-size="8.5" fill="var(--accent)" font-family="var(--font-mono)">04h</text>
+        <text x="236" y="120" text-anchor="end" font-size="8.5" fill="var(--muted)" font-family="var(--font-mono)">24h</text>
       </>
     ) : (
       <>
-        <line x1="40" y1="176" x2="520" y2="176" stroke="var(--rule-strong)" stroke-width="1.2" />
-        <path id={`p-${uid}-d`} d="M40,152 C110,58 174,174 252,96 C322,26 394,154 516,78" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
-        <path id={`p-${uid}-s`} d="M40,164 C122,126 188,148 268,128 C350,108 424,138 516,112" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.7" class="diag-flow-slow" />
-        <line x1="178" y1="44" x2="178" y2="176" stroke="var(--rule-strong)" stroke-dasharray="3 4" />
-        <circle cx="178" cy="148" r="10" fill="var(--accent-soft)" class="diag-pulse-ring" />
+        <line x1="44" y1="176" x2="516" y2="176" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <path id={`p-${uid}-d`} d="M44,148 C114,56 176,174 252,92 C324,24 396,154 512,74" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M44,162 C126,122 190,146 270,126 C352,106 424,136 512,110" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.7" class="diag-flow-slow" />
+        <g class="diag-scan-x-full">
+          <line x1="80" y1="28" x2="80" y2="176" stroke="var(--accent)" stroke-width="1.5" opacity="0.55" />
+          <circle cx="80" cy="28" r="4" fill="var(--accent)" />
+        </g>
+        <circle cx="178" cy="148" r="11" fill="var(--accent-soft)" class="diag-pulse-ring" />
         <circle cx="178" cy="148" r="5" fill="var(--accent)" />
-        <circle r="4.5" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="4.6s" repeatCount="indefinite"><mpath href={`#p-${uid}-d`} /></animateMotion>
-        </circle>
-        <circle r="3.4" fill="currentColor" class="diag-motion">
-          <animateMotion dur="5.2s" begin="0.8s" repeatCount="indefinite"><mpath href={`#p-${uid}-s`} /></animateMotion>
-        </circle>
-        <text x="40" y="200" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">00h</text>
+        <text x="44" y="200" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">00h</text>
         <text x="178" y="34" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">04h · vale natural</text>
-        <text x="516" y="60" text-anchor="end" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">eyeballs</text>
-        <text x="516" y="132" text-anchor="end" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">drivers</text>
+        <text x="512" y="56" text-anchor="end" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">eyeballs</text>
+        <text x="512" y="132" text-anchor="end" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">drivers</text>
       </>
     )}
   </svg>
@@ -249,32 +264,41 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <path id={`p-${uid}-g`} d="M22,52 C70,18 112,88 158,52 C188,28 206,48 222,52" stroke="var(--rule-strong)" stroke-width="1.4" />
-        <circle cx="52" cy="36" r="3.8" fill="currentColor" class="diag-pulse" />
-        <circle cx="114" cy="70" r="4.5" fill="var(--accent)" class="diag-pulse-delay" />
-        <circle cx="178" cy="40" r="3.8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8" />
-        <circle r="3" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href={`#p-${uid}-g`} /></animateMotion>
-        </circle>
+        <rect x="20" y="26" width="12" height="12" rx="2.5" class="diag-check-1" />
+        <rect x="20" y="52" width="12" height="12" rx="2.5" class="diag-check-2" />
+        <rect x="20" y="78" width="12" height="12" rx="2.5" class="diag-check-3" />
+        <rect x="38" y="30" width="38" height="4" rx="2" fill="var(--rule-strong)" />
+        <rect x="38" y="56" width="32" height="4" rx="2" fill="var(--rule-strong)" />
+        <rect x="38" y="82" width="42" height="4" rx="2" fill="var(--rule-strong)" />
+
+        <path d="M84,58 L128,58" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" class="diag-flow" />
+
+        <rect x="142" y="64" width="16" height="34" rx="2" fill="var(--rule-strong)" class="diag-bar-2" />
+        <rect x="168" y="42" width="16" height="56" rx="2" fill="var(--accent)" class="diag-bar-4" />
+        <rect x="194" y="56" width="16" height="42" rx="2" fill="var(--muted)" class="diag-bar-1" />
+        <rect x="220" y="70" width="16" height="28" rx="2" fill="var(--rule-strong)" class="diag-bar-3" />
+        <line x1="136" y1="98" x2="242" y2="98" stroke="var(--rule-strong)" stroke-width="1.1" />
+        <text x="190" y="118" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--font-mono)">Bartle / Hexad</text>
       </>
     ) : (
       <>
-        <path id={`p-${uid}-g`} d="M46,110 C150,30 238,190 342,110 C414,54 468,94 514,110" stroke="var(--rule-strong)" stroke-width="1.5" />
-        <path d="M46,110 C150,30 210,162 280,140" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 8" class="diag-flow" />
-        <circle cx="46" cy="110" r="6" fill="currentColor" />
-        <circle cx="164" cy="78" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.8" class="diag-pulse" />
-        <circle cx="280" cy="140" r="13" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="280" cy="140" r="7.5" fill="var(--accent)" />
-        <circle cx="398" cy="78" r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" class="diag-pulse-delay" />
-        <circle cx="514" cy="110" r="6" fill="currentColor" />
-        <circle r="4.4" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href={`#p-${uid}-g`} /></animateMotion>
-        </circle>
-        <text x="46" y="142" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">form</text>
-        <text x="164" y="58" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">SQL</text>
-        <text x="280" y="176" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">classifier</text>
-        <text x="398" y="58" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">Bartle / Hexad</text>
-        <text x="514" y="142" text-anchor="end" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">report</text>
+        <rect x="52" y="52" width="22" height="22" rx="4" class="diag-check-1" />
+        <rect x="52" y="96" width="22" height="22" rx="4" class="diag-check-2" />
+        <rect x="52" y="140" width="22" height="22" rx="4" class="diag-check-3" />
+        <rect x="86" y="60" width="88" height="6" rx="3" fill="var(--rule-strong)" />
+        <rect x="86" y="104" width="72" height="6" rx="3" fill="var(--rule-strong)" />
+        <rect x="86" y="148" width="94" height="6" rx="3" fill="var(--rule-strong)" />
+
+        <path d="M192,108 L286,108" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 6" class="diag-flow" />
+
+        <line x1="302" y1="168" x2="508" y2="168" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <rect x="320" y="112" width="32" height="56" rx="4" fill="var(--rule-strong)" class="diag-bar-2" />
+        <rect x="368" y="66" width="32" height="102" rx="4" fill="var(--accent)" class="diag-bar-4" />
+        <rect x="416" y="98" width="32" height="70" rx="4" fill="var(--muted)" class="diag-bar-1" />
+        <rect x="464" y="122" width="32" height="46" rx="4" fill="var(--rule-strong)" class="diag-bar-3" />
+
+        <text x="112" y="196" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">questionário → SQL</text>
+        <text x="405" y="196" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">classificação de perfis</text>
       </>
     )}
   </svg>
@@ -284,46 +308,45 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <path id={`p-${uid}-l`} d="M120,22 C120,50 48,46 48,78" stroke="var(--rule-strong)" stroke-width="1.3" />
-        <path id={`p-${uid}-c`} d="M120,22 L120,78" stroke="var(--accent)" stroke-width="1.8" />
-        <path id={`p-${uid}-r`} d="M120,22 C120,50 192,46 192,78" stroke="var(--rule-strong)" stroke-width="1.3" />
-        <circle cx="120" cy="22" r="5" fill="var(--accent)" class="diag-pulse" />
-        <circle cx="48" cy="78" r="4" fill="currentColor" />
-        <circle cx="120" cy="78" r="4.5" fill="var(--accent)" />
-        <circle cx="192" cy="78" r="4" fill="currentColor" />
-        <circle r="2.6" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2s" repeatCount="indefinite"><mpath href={`#p-${uid}-l`} /></animateMotion>
-        </circle>
-        <circle r="2.8" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2s" begin="0.2s" repeatCount="indefinite"><mpath href={`#p-${uid}-c`} /></animateMotion>
-        </circle>
-        <circle r="2.6" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2s" begin="0.4s" repeatCount="indefinite"><mpath href={`#p-${uid}-r`} /></animateMotion>
-        </circle>
+        <path d="M130,30 C130,52 50,48 50,74" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 4" class="diag-flow" />
+        <path d="M130,30 L130,74" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 4" class="diag-flow" />
+        <path d="M130,30 C130,52 210,48 210,74" stroke="var(--rule-strong)" stroke-width="1.3" stroke-dasharray="4 4" class="diag-flow" />
+
+        <rect x="94" y="12" width="72" height="20" rx="5" fill="var(--accent)" />
+        <text x="130" y="25" text-anchor="middle" font-size="9" fill="#FFFFFF" font-family="var(--font-mono)">scheduler</text>
+
+        <rect x="22" y="76" width="56" height="36" rx="5" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.2" />
+        <rect x="30" y="96" width="40" height="6" rx="3" fill="var(--accent)" class="diag-hprog-1" />
+        <text x="50" y="89" text-anchor="middle" font-size="8.5" fill="var(--muted)" font-family="var(--font-mono)">pod-1</text>
+
+        <rect x="102" y="76" width="56" height="36" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4" />
+        <rect x="110" y="96" width="40" height="6" rx="3" fill="var(--accent)" class="diag-hprog-2" />
+        <text x="130" y="89" text-anchor="middle" font-size="8.5" fill="var(--ink)" font-family="var(--font-mono)">pod-2</text>
+
+        <rect x="182" y="76" width="56" height="36" rx="5" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.2" />
+        <rect x="190" y="96" width="40" height="6" rx="3" fill="var(--accent)" class="diag-hprog-3" />
+        <text x="210" y="89" text-anchor="middle" font-size="8.5" fill="var(--muted)" font-family="var(--font-mono)">pod-3</text>
       </>
     ) : (
       <>
-        <path id={`p-${uid}-l`} d="M280,54 C280,104 116,96 116,158" stroke="var(--rule-strong)" stroke-width="1.6" />
-        <path id={`p-${uid}-c`} d="M280,54 L280,158" stroke="var(--accent)" stroke-width="2.2" />
-        <path id={`p-${uid}-r`} d="M280,54 C280,104 444,96 444,158" stroke="var(--rule-strong)" stroke-width="1.6" />
-        <circle cx="280" cy="54" r="15" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="280" cy="54" r="9.5" fill="var(--accent)" />
-        <circle cx="116" cy="158" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8" />
-        <circle cx="280" cy="158" r="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.2" />
-        <circle cx="444" cy="158" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8" />
-        <circle r="4" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href={`#p-${uid}-l`} /></animateMotion>
-        </circle>
-        <circle r="4.2" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.2s" begin="0.25s" repeatCount="indefinite"><mpath href={`#p-${uid}-c`} /></animateMotion>
-        </circle>
-        <circle r="4" fill="var(--accent)" class="diag-motion">
-          <animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite"><mpath href={`#p-${uid}-r`} /></animateMotion>
-        </circle>
-        <text x="280" y="28" text-anchor="middle" font-size="13" fill="var(--accent)" font-family="var(--font-mono)">scheduler · RStudio + mirai</text>
-        <text x="116" y="190" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">worker-1</text>
-        <text x="280" y="190" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">worker-2</text>
-        <text x="444" y="190" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">worker-N</text>
+        <path d="M280,66 C280,104 112,92 112,130" stroke="var(--rule-strong)" stroke-width="1.6" stroke-dasharray="6 6" class="diag-flow" />
+        <path d="M280,66 L280,130" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 6" class="diag-flow" />
+        <path d="M280,66 C280,104 448,92 448,130" stroke="var(--rule-strong)" stroke-width="1.6" stroke-dasharray="6 6" class="diag-flow" />
+
+        <rect x="194" y="24" width="172" height="42" rx="10" fill="var(--accent)" />
+        <text x="280" y="49" text-anchor="middle" font-size="12" fill="#FFFFFF" font-family="var(--font-mono)">scheduler · RStudio + mirai</text>
+
+        <rect x="52" y="132" width="120" height="62" rx="8" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.4" />
+        <rect x="68" y="168" width="88" height="8" rx="4" fill="var(--accent)" class="diag-hprog-1" />
+        <text x="112" y="155" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">worker-1</text>
+
+        <rect x="220" y="132" width="120" height="62" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" />
+        <rect x="236" y="168" width="88" height="8" rx="4" fill="var(--accent)" class="diag-hprog-2" />
+        <text x="280" y="155" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">worker-2</text>
+
+        <rect x="388" y="132" width="120" height="62" rx="8" fill="var(--bg)" stroke="var(--rule-strong)" stroke-width="1.4" />
+        <rect x="404" y="168" width="88" height="8" rx="4" fill="var(--accent)" class="diag-hprog-3" />
+        <text x="448" y="155" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">worker-N</text>
       </>
     )}
   </svg>
@@ -333,23 +356,36 @@ const uid = `${type}-${compact ? 'c' : 'f'}`;
   <svg viewBox={vb} fill="none" class="diag-svg" aria-hidden="true">
     {compact ? (
       <>
-        <ellipse cx="96" cy="52" rx="54" ry="30" stroke="var(--rule-strong)" stroke-width="1.3" class="diag-orbit-a" />
-        <ellipse cx="144" cy="52" rx="54" ry="30" stroke="var(--rule-strong)" stroke-width="1.3" class="diag-orbit-b" />
-        <ellipse cx="120" cy="40" rx="40" ry="24" stroke="var(--accent)" stroke-width="1.6" class="diag-float" />
-        <circle cx="120" cy="48" r="8" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="120" cy="48" r="3.8" fill="var(--accent)" />
+        <ellipse cx="64" cy="70" rx="34" ry="20" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <ellipse cx="94" cy="70" rx="34" ry="20" stroke="var(--rule-strong)" stroke-width="1.3" />
+        <ellipse cx="79" cy="54" rx="28" ry="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" class="diag-float" />
+        <circle cx="79" cy="62" r="5" fill="var(--accent)" class="diag-pulse" />
+
+        <path d="M132,64 L154,64" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 4" class="diag-flow" />
+
+        <rect x="162" y="38" width="76" height="10" rx="3" fill="var(--accent)" class="diag-cars-1" />
+        <rect x="162" y="60" width="76" height="10" rx="3" fill="currentColor" opacity="0.72" class="diag-cars-2" />
+        <rect x="162" y="82" width="76" height="10" rx="3" fill="var(--muted)" class="diag-cars-3" />
+        <text x="79" y="116" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--font-mono)">contexto</text>
+        <text x="200" y="116" text-anchor="middle" font-size="9" fill="var(--accent)" font-family="var(--font-mono)">ranking</text>
       </>
     ) : (
       <>
-        <ellipse cx="226" cy="126" rx="110" ry="62" stroke="var(--rule-strong)" stroke-width="1.5" class="diag-orbit-a" />
-        <ellipse cx="334" cy="126" rx="110" ry="62" stroke="var(--rule-strong)" stroke-width="1.5" class="diag-orbit-b" />
-        <ellipse cx="280" cy="86" rx="92" ry="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" class="diag-float" />
-        <circle cx="280" cy="112" r="12" fill="var(--accent-soft)" class="diag-pulse-ring" />
-        <circle cx="280" cy="112" r="6" fill="var(--accent)" />
-        <text x="148" y="132" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">user</text>
-        <text x="412" y="132" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="var(--font-mono)">item</text>
-        <text x="280" y="54" text-anchor="middle" font-size="13" fill="var(--accent)" font-family="var(--font-mono)">context</text>
-        <text x="280" y="200" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Usuário × Item × Contexto</text>
+        <ellipse cx="144" cy="122" rx="76" ry="44" stroke="var(--rule-strong)" stroke-width="1.5" />
+        <ellipse cx="212" cy="122" rx="76" ry="44" stroke="var(--rule-strong)" stroke-width="1.5" />
+        <ellipse cx="178" cy="86" rx="64" ry="38" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" class="diag-float" />
+        <circle cx="178" cy="108" r="7" fill="var(--accent)" class="diag-pulse" />
+        <text x="102" y="126" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">user</text>
+        <text x="254" y="126" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--font-mono)">item</text>
+        <text x="178" y="66" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">context</text>
+
+        <path d="M294,108 L342,108" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5" class="diag-flow" />
+
+        <rect x="358" y="66" width="160" height="18" rx="4" fill="var(--accent)" class="diag-cars-1" />
+        <rect x="358" y="102" width="160" height="18" rx="4" fill="currentColor" opacity="0.72" class="diag-cars-2" />
+        <rect x="358" y="138" width="160" height="18" rx="4" fill="var(--muted)" class="diag-cars-3" />
+        <text x="438" y="192" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="var(--font-mono)">reordenação contextual</text>
+        <text x="178" y="192" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="var(--font-mono)">Usuário × Item × Contexto</text>
       </>
     )}
   </svg>

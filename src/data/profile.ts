@@ -25,6 +25,7 @@ export interface SkillGroup {
 export interface CertificateItem {
   title: LocalizedText;
   issuer: string;
+  institutionKey: 'google' | 'santander' | 'ufjf';
   date: LocalizedText;
   url?: string;
 }
@@ -161,6 +162,7 @@ export const CERTIFICATES: CertificateItem[] = [
       en: 'Google Data Analytics Professional Certificate',
     },
     issuer: 'Google / Coursera',
+    institutionKey: 'google',
     date: { pt: 'Em andamento', en: 'In progress' },
   },
   {
@@ -169,6 +171,7 @@ export const CERTIFICATES: CertificateItem[] = [
       en: 'Foundations: Data, Data, Everywhere',
     },
     issuer: 'Google / Coursera',
+    institutionKey: 'google',
     date: { pt: '02/2026', en: '02/2026' },
     url: 'https://drive.google.com/file/d/10LXnRL1K6GhEIoPrirJ5eeDOAjQZ65qC/view?usp=drive_link',
   },
@@ -178,6 +181,7 @@ export const CERTIFICATES: CertificateItem[] = [
       en: 'Excel for Data Analytics',
     },
     issuer: 'Santander Open Academy',
+    institutionKey: 'santander',
     date: { pt: '02/2026', en: '02/2026' },
     url: 'https://drive.google.com/file/d/1qGNKRc6anqODgcggx0ntFebkBnqlszDO/view?usp=drive_link',
   },
@@ -187,6 +191,7 @@ export const CERTIFICATES: CertificateItem[] = [
       en: 'Data Analytics with Power BI',
     },
     issuer: 'UFJF',
+    institutionKey: 'ufjf',
     date: { pt: '11/2024', en: '11/2024' },
     url: 'https://drive.google.com/file/d/15-aCRliJVeH9FwLtvhG22L_uN5O0EUc2/view?usp=sharing',
   },
@@ -196,6 +201,7 @@ export const CERTIFICATES: CertificateItem[] = [
       en: 'Exploratory Data Analysis with Python',
     },
     issuer: 'UFJF',
+    institutionKey: 'ufjf',
     date: { pt: '11/2024', en: '11/2024' },
     url: 'https://drive.google.com/file/d/1qtGfnTnK3qtwCR9p6FwyjMU6-p2rKCxC/view?usp=sharing',
   },
@@ -205,6 +211,7 @@ export const CERTIFICATES: CertificateItem[] = [
       en: 'Applied Machine Learning with Scikit-learn & NumPy',
     },
     issuer: 'UFJF',
+    institutionKey: 'ufjf',
     date: { pt: '11/2024', en: '11/2024' },
     url: 'https://drive.google.com/file/d/1J2SuDwXAmuWvFIcqb75qqaUHqSXHIdlC/view?usp=sharing',
   },
