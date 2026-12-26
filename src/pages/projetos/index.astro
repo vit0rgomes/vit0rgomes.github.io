@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Bi from '../../components/Bi.astro';
+import ProjectDiagram from '../../components/ProjectDiagram.astro';
+import { PROJECTS, CATEGORY_LABELS } from '../../data/projects';
+
+const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', 'data', 'engineering'];
+---
+<BaseLayout
+  title="Projetos — Vitor Fernandes Gomes"
+  description="Lista completa de projetos em Dados, BI, IA aplicada, automação e pesquisa científica de Vitor Fernandes Gomes."
+  isHome={false}
+  activeNav="projects"
+>
+  <section class="projects-page-head">
+    <div class="container">
+      <a href="/" class="case-back link-u">
+        <span aria-hidden="true">←</span>
+        <Bi pt="Início" en="Home" />
+      </a>
+
+      <div class="section-head" style="margin-bottom: 1.5rem;">
+        <div>
+          <p class="section-label">
+            <Bi pt={`${PROJECTS.length} projetos documentados`} en={`${PROJECTS.length} documented projects`} />
+          </p>
+          <h1 class="case-title" style="margin-bottom: 0.65rem;">
+            <Bi pt="Projetos" en="Projects" />
+          </h1>
+          <p class="case-summary" style="margin-bottom: 0;">
+            <Bi
+              pt="Trabalhos corporativos, estudos de análise de dados, sistemas com LLMs e iniciações científicas — cada um com página dedicada."
+              en="Corporate work, data analytics case studies, LLM systems, and undergraduate research — each with its own dedicated page."
+            />
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Filtrar projetos por área" style="padding-top: 0.5rem;">
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-filter={cat}
+            data-filter-mode="all-page"
+            class={`filter-btn link-u ${cat === 'all' ? 'is-active' : ''}`}
+          >
+            <Bi pt={CATEGORY_LABELS[cat].pt} en={CATEGORY_LABELS[cat].en} />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 1.5rem;">
+    <div class="container">
+      <div class="project-list">
+        {PROJECTS.map((project, i) => (
+          <a
+            href={`/projetos/${project.slug}/`}
+            class="project-row"
+            data-project-row
+            data-cat={project.category}
+            data-featured="true"
+            data-reveal
+            style={`--delay: ${Math.min(i, 5) * 45}ms;`}
+          >
+            <div>
+              <p class="project-row-meta">
+                {project.year} · <Bi pt={project.context.pt} en={project.context.en} />
+              </p>
+              <h2 class="project-row-title">
+                <Bi pt={project.title.pt} en={project.title.en} />
+              </h2>
+              <p class="project-row-summary">
+                <Bi pt={project.summary.pt} en={project.summary.en} />
+              </p>
+              <p class="project-row-stack">
+                {project.stack.slice(0, 4).join(' · ')}
+              </p>
+              <span class="project-row-cta">
+                <Bi pt="Abrir estudo de caso" en="Open case study" />
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+
+            <div class="project-diagram-thumb">
+              <ProjectDiagram type={project.diagramType} compact={true} />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

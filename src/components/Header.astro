@@ -3,9 +3,13 @@ import Bi from './Bi.astro';
 
 interface Props {
   isHome?: boolean;
+  activeNav?: 'home' | 'projects';
 }
-const { isHome = false } = Astro.props;
+const { isHome = false, activeNav = 'home' } = Astro.props;
+const prefix = isHome ? '' : '/';
+const projectsHref = isHome ? '#projetos' : '/projetos/';
 ---
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container header-inner">
     <div class="brand-group">
@@ -34,10 +38,17 @@ const { isHome = false } = Astro.props;
       )}
 
       <nav id="header-nav" class="header-nav" aria-label="Navegação principal">
-        <a href="/#projetos" class="link-u"><Bi pt="Projetos" en="Projects" /></a>
-        <a href="/#trajetoria" class="link-u"><Bi pt="Trajetória" en="Experience" /></a>
-        <a href="/#certificados" class="link-u"><Bi pt="Certificados" en="Certificates" /></a>
-        <a href="/#contato" class="link-u"><Bi pt="Contato" en="Contact" /></a>
+        <a href={`${prefix}#sobre`} class="link-u" data-spy-link="sobre"><Bi pt="Sobre" en="About" /></a>
+        <a href={`${prefix}#experiencia`} class="link-u" data-spy-link="experiencia"><Bi pt="Experiência" en="Experience" /></a>
+        <a href={`${prefix}#certificados`} class="link-u" data-spy-link="certificados"><Bi pt="Certificados" en="Certificates" /></a>
+        <a
+          href={projectsHref}
+          class={`link-u ${activeNav === 'projects' ? 'is-active' : ''}`}
+          data-spy-link="projetos"
+        >
+          <Bi pt="Projetos" en="Projects" />
+        </a>
+        <a href={`${prefix}#contato`} class="link-u" data-spy-link="contato"><Bi pt="Contato" en="Contact" /></a>
       </nav>
     </div>
 
@@ -77,9 +88,10 @@ const { isHome = false } = Astro.props;
   </div>
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile">
-    <a href="/#projetos"><Bi pt="Projetos" en="Projects" /></a>
-    <a href="/#trajetoria"><Bi pt="Trajetória" en="Experience" /></a>
-    <a href="/#certificados"><Bi pt="Certificados" en="Certificates" /></a>
-    <a href="/#contato"><Bi pt="Contato" en="Contact" /></a>
+    <a href={`${prefix}#sobre`}><Bi pt="Sobre" en="About" /></a>
+    <a href={`${prefix}#experiencia`}><Bi pt="Experiência" en="Experience" /></a>
+    <a href={`${prefix}#certificados`}><Bi pt="Certificados" en="Certificates" /></a>
+    <a href={projectsHref}><Bi pt="Projetos" en="Projects" /></a>
+    <a href={`${prefix}#contato`}><Bi pt="Contato" en="Contact" /></a>
   </nav>
 </header>

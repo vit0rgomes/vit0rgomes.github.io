@@ -9,31 +9,32 @@ import {
   SKILL_GROUPS,
   CERTIFICATES,
 } from '../data/profile';
-import { PROJECTS, CATEGORY_LABELS } from '../data/projects';
+import { PROJECTS } from '../data/projects';
 
-const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', 'data', 'engineering'];
+const homeProjects = PROJECTS.slice(0, 4);
 ---
 <BaseLayout
   title="Vitor Fernandes Gomes — Dados, IA Aplicada & Inovação"
-  description="Portfólio pessoal de Vitor Fernandes Gomes: projetos em Dados, BI, LLMs, automação e pesquisa na UFJF e MRS Logística."
+  description="Portfólio pessoal de Vitor Fernandes Gomes: trajetória, experiência, certificados e projetos em Dados, BI, LLMs e pesquisa na UFJF e MRS Logística."
   isHome={true}
+  activeNav="home"
 >
-  <!-- HERO com textura pontilhada mascarada restrita à abertura + arco arquitetônico SVG -->
+  <!-- 1. HERO com textura pontilhada mascarada restrita à abertura + arco arquitetônico SVG -->
   <section id="hero-section" class="hero-section">
     <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
     <div class="container hero-content">
-      <p class="hero-eyebrow">
+      <p class="hero-eyebrow hero-reveal" style="--hero-delay: 0ms;">
         <Bi pt={PROFILE.roleLine.pt} en={PROFILE.roleLine.en} />
       </p>
-      <h1 class="hero-title">{PROFILE.fullName}</h1>
-      <p class="hero-intro">
+      <h1 class="hero-title hero-reveal" style="--hero-delay: 70ms;">{PROFILE.fullName}</h1>
+      <p class="hero-intro hero-reveal" style="--hero-delay: 140ms;">
         <Bi pt={PROFILE.heroIntro.pt} en={PROFILE.heroIntro.en} />
       </p>
-      <div class="hero-actions">
-        <a href="#projetos" class="action-primary">
-          <Bi pt="Explorar projetos" en="Explore projects" />
-          <span aria-hidden="true">→</span>
+      <div class="hero-actions hero-reveal" style="--hero-delay: 210ms;">
+        <a href="#sobre" class="action-primary">
+          <Bi pt="Conhecer trajetória" en="About me" />
+          <span aria-hidden="true">↓</span>
         </a>
         <a href={PROFILE.cvUrl} download class="action-secondary link-u">
           <Bi pt="Baixar currículo (PDF)" en="Download resume (PDF)" />
@@ -49,118 +50,26 @@ const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', '
     </div>
   </section>
 
-  <!-- VITRINE DE PROJETOS (superfície 100% lisa) -->
-  <section id="projetos" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="section-label">
-            <Bi pt="Vitrine" en="Showcase" />
-          </p>
-          <h2 class="section-title">
-            <Bi pt="Projetos selecionados" en="Selected projects" />
-          </h2>
-        </div>
-
-        <div class="filter-row" role="tablist" aria-label="Filtrar projetos por área">
-          {categories.map((cat) => (
-            <button
-              type="button"
-              data-filter={cat}
-              class={`filter-btn link-u ${cat === 'all' ? 'is-active' : ''}`}
-            >
-              <Bi pt={CATEGORY_LABELS[cat].pt} en={CATEGORY_LABELS[cat].en} />
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div class="project-list">
-        {PROJECTS.map((project) => (
-          <a
-            href={`/projetos/${project.slug}/`}
-            class={`project-row ${project.featured ? '' : 'is-hidden'}`}
-            data-project-row
-            data-cat={project.category}
-            data-featured={String(project.featured)}
-          >
-            <div>
-              <p class="project-row-meta">
-                {project.year} · <Bi pt={project.context.pt} en={project.context.en} />
-              </p>
-              <h3 class="project-row-title">
-                <Bi pt={project.title.pt} en={project.title.en} />
-              </h3>
-              <p class="project-row-summary">
-                <Bi pt={project.summary.pt} en={project.summary.en} />
-              </p>
-              <span class="project-row-cta">
-                <Bi pt="Abrir estudo de caso" en="Open case study" />
-                <span aria-hidden="true">→</span>
-              </span>
-            </div>
-
-            <div class="project-diagram-thumb">
-              <ProjectDiagram type={project.diagramType} compact={true} />
-            </div>
-          </a>
-        ))}
-      </div>
-
-      <div class="show-more-wrap">
-        <button type="button" id="show-more-projects" class="show-more-btn">
-          <Bi pt="Mostrar todos os 8 projetos" en="Show all 8 projects" />
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRAJETÓRIA, FORMAÇÃO & FERRAMENTAS -->
-  <section id="trajetoria" class="section section-border">
+  <!-- 2. SOBRE (apresentação, formação e ferramentas) -->
+  <section id="sobre" class="section">
     <div class="container split-grid">
-      <div>
-        <div class="section-head">
+      <div data-reveal>
+        <div class="section-head" style="margin-bottom: 1.5rem;">
           <div>
             <p class="section-label">
-              <Bi pt="Trajetória" en="Experience" />
+              <Bi pt="Sobre" en="About" />
             </p>
             <h2 class="section-title">
-              <Bi pt="Experiência e pesquisa" en="Experience & research" />
+              <Bi pt="Quem está por trás do código e dos dados" en="Who I am & how I work" />
             </h2>
           </div>
         </div>
 
-        <div class="timeline-list">
-          {EXPERIENCE.map((item) => (
-            <article class="timeline-item">
-              <div class="timeline-top">
-                <h3 class="timeline-role">
-                  <Bi pt={item.role.pt} en={item.role.en} />
-                </h3>
-                <span class="timeline-period">
-                  <Bi pt={item.period.pt} en={item.period.en} />
-                </span>
-              </div>
-              <p class="timeline-org">{item.org}</p>
-              <p class="timeline-desc">
-                <Bi pt={item.summary.pt} en={item.summary.en} />
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
+        <p class="about-lead">
+          <Bi pt={PROFILE.aboutNote.pt} en={PROFILE.aboutNote.en} />
+        </p>
 
-      <div>
-        <div class="side-block">
-          <h3 class="side-heading">
-            <Bi pt="Sobre" en="About" />
-          </h3>
-          <p class="timeline-desc">
-            <Bi pt={PROFILE.aboutNote.pt} en={PROFILE.aboutNote.en} />
-          </p>
-        </div>
-
-        <div class="side-block">
+        <div class="side-block" style="margin-top: 2.25rem;">
           <h3 class="side-heading">
             <Bi pt="Formação acadêmica" en="Education" />
           </h3>
@@ -176,8 +85,10 @@ const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', '
             </div>
           ))}
         </div>
+      </div>
 
-        <div class="side-block">
+      <div data-reveal style="--delay: 90ms;">
+        <div class="side-block" style="margin-top: 0;">
           <h3 class="side-heading">
             <Bi pt="Ferramentas do dia a dia" en="Core tools" />
           </h3>
@@ -194,10 +105,58 @@ const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', '
     </div>
   </section>
 
-  <!-- CERTIFICADOS -->
+  <!-- 3. EXPERIÊNCIA com linha do tempo vertical na mesma estética -->
+  <section id="experiencia" class="section section-border">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="section-label">
+            <Bi pt="Experiência" en="Experience" />
+          </p>
+          <h2 class="section-title">
+            <Bi pt="Trajetória profissional e pesquisa" en="Experience & research" />
+          </h2>
+        </div>
+      </div>
+
+      <div class="timeline-wrap" id="timeline-wrap">
+        <div class="timeline-track" aria-hidden="true">
+          <div class="timeline-progress" id="timeline-progress"></div>
+        </div>
+
+        <div class="timeline-list">
+          {EXPERIENCE.map((item, i) => (
+            <article
+              class={`timeline-item ${i === 0 ? 'is-current' : ''}`}
+              data-reveal
+              style={`--delay: ${i * 60}ms;`}
+            >
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <h3 class="timeline-role">
+                    <Bi pt={item.role.pt} en={item.role.en} />
+                  </h3>
+                  <span class="timeline-period">
+                    <Bi pt={item.period.pt} en={item.period.en} />
+                  </span>
+                </div>
+                <p class="timeline-org">{item.org}</p>
+                <p class="timeline-desc">
+                  <Bi pt={item.summary.pt} en={item.summary.en} />
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CERTIFICADOS -->
   <section id="certificados" class="section section-border">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <p class="section-label">
             <Bi pt="Formação complementar" en="Continuing education" />
@@ -209,8 +168,8 @@ const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', '
       </div>
 
       <div class="cert-list">
-        {CERTIFICATES.map((cert) => (
-          <div class="cert-row">
+        {CERTIFICATES.map((cert, i) => (
+          <div class="cert-row" data-reveal style={`--delay: ${Math.min(i, 4) * 45}ms;`}>
             <span class="cert-title">
               <Bi pt={cert.title.pt} en={cert.title.en} />
             </span>
@@ -236,9 +195,66 @@ const categories: Array<'all' | 'ai' | 'data' | 'engineering'> = ['all', 'ai', '
     </div>
   </section>
 
-  <!-- CONTATO -->
+  <!-- 5. PROJETOS (seleção na Home + link para página completa /projetos/) -->
+  <section id="projetos" class="section section-border">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="section-label">
+            <Bi pt="Projetos" en="Projects" />
+          </p>
+          <h2 class="section-title">
+            <Bi pt="Projetos em destaque" en="Selected work" />
+          </h2>
+        </div>
+
+        <a href="/projetos/" class="link-u mono" style="font-size: 0.82rem; color: var(--accent);">
+          <Bi pt={`Ver todos os ${PROJECTS.length} →`} en={`View all ${PROJECTS.length} →`} />
+        </a>
+      </div>
+
+      <div class="project-list">
+        {homeProjects.map((project, i) => (
+          <a
+            href={`/projetos/${project.slug}/`}
+            class="project-row"
+            data-reveal
+            style={`--delay: ${i * 55}ms;`}
+          >
+            <div>
+              <p class="project-row-meta">
+                {project.year} · <Bi pt={project.context.pt} en={project.context.en} />
+              </p>
+              <h3 class="project-row-title">
+                <Bi pt={project.title.pt} en={project.title.en} />
+              </h3>
+              <p class="project-row-summary">
+                <Bi pt={project.summary.pt} en={project.summary.en} />
+              </p>
+              <span class="project-row-cta">
+                <Bi pt="Abrir estudo de caso" en="Open case study" />
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+
+            <div class="project-diagram-thumb">
+              <ProjectDiagram type={project.diagramType} compact={true} />
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="show-more-wrap" data-reveal>
+        <a href="/projetos/" class="show-more-btn">
+          <Bi pt={`Explorar todos os ${PROJECTS.length} projetos →`} en={`Browse all ${PROJECTS.length} projects →`} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTATO -->
   <section id="contato" class="section section-border">
-    <div class="container contact-grid">
+    <div class="container contact-grid" data-reveal>
       <div>
         <p class="section-label">
           <Bi pt="Contato" en="Contact" />

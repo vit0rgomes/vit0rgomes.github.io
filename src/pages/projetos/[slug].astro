@@ -27,13 +27,14 @@ const { project, prev, next } = Astro.props;
   title={`${project.title.pt} — Vitor Fernandes Gomes`}
   description={project.summary.pt}
   isHome={false}
+  activeNav="projects"
 >
   <article>
     <header class="case-header">
       <div class="container">
-        <a href="/#projetos" class="case-back link-u">
+        <a href="/projetos/" class="case-back link-u">
           <span aria-hidden="true">←</span>
-          <Bi pt="Voltar para vitrine" en="Back to showcase" />
+          <Bi pt="Voltar para projetos" en="Back to projects" />
         </a>
 
         <p class="case-meta">
