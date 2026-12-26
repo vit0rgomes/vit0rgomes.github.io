@@ -321,8 +321,8 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             }
 
             if (floatTopBtn) {
-              var footerEl = document.querySelector('.site-footer');
-              var nearFooter = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight : false;
+              var footerBar = document.querySelector('.footer-bottom');
+              var nearFooter = footerBar ? footerBar.getBoundingClientRect().top < window.innerHeight : false;
               floatTopBtn.classList.toggle('is-visible', scrollTop > 360 && !nearFooter);
             }
 

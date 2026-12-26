@@ -281,45 +281,4 @@ const homeProjects = PROJECTS.slice(0, 4);
       </div>
     </div>
   </section>
-
-  <SectionDivider flip={true} />
-
-  <!-- 6. CONTATO -->
-  <section id="contato" class="section">
-    <div class="container contact-grid" data-reveal>
-      <div>
-        <p class="section-label">
-          <Bi pt="Contato" en="Contact" />
-        </p>
-        <h2 class="section-title">
-          <Bi pt="Vamos conversar sobre dados, IA ou oportunidades." en="Let’s talk about data, AI, or opportunities." />
-        </h2>
-        <div class="contact-email-wrap">
-          <a href={`mailto:${PROFILE.email}`} class="contact-email link-u">
-            {PROFILE.email}
-          </a>
-          <button
-            type="button"
-            id="copy-email-btn"
-            class="copy-btn"
-            data-email={PROFILE.email}
-          >
-            <Bi pt="Copiar e-mail" en="Copy email" />
-          </button>
-        </div>
-      </div>
-
-      <div class="contact-links">
-        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="link-u">
-          LinkedIn ↗
-        </a>
-        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="link-u">
-          GitHub ↗
-        </a>
-        <a href={PROFILE.cvUrl} download class="link-u">
-          <Bi pt="Currículo (PDF) ↓" en="Resume (PDF) ↓" />
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

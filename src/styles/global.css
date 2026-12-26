@@ -83,7 +83,8 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
-section[id] {
+section[id],
+footer[id] {
   scroll-margin-top: 76px;
 }
 
@@ -992,7 +993,8 @@ a.vitor-logo:hover .vitor-cursor {
 .copy-btn {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.42rem 0.9rem;
+  background-color: var(--bg);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-asym-sm);
   color: var(--muted);
@@ -1054,19 +1056,25 @@ a.vitor-logo:hover .vitor-cursor {
 
 .site-footer {
   background-color: var(--bg-hero);
-  padding-block: 1.75rem 2.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--subtle);
-  transition: background-color 0.25s ease;
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.footer-inner {
+.footer-contact {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--subtle);
 }
 
 .footer-top {
