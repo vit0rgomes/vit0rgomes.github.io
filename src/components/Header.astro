@@ -7,6 +7,7 @@ interface Props {
 }
 const { isHome = false, activeNav = 'home' } = Astro.props;
 const prefix = isHome ? '' : '/';
+const homeHref = isHome ? '#hero-section' : '/';
 const projectsHref = isHome ? '#projetos' : '/projetos/';
 ---
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -38,17 +39,25 @@ const projectsHref = isHome ? '#projetos' : '/projetos/';
       )}
 
       <nav id="header-nav" class="header-nav" aria-label="Navegação principal">
-        <a href={`${prefix}#sobre`} class="link-u" data-spy-link="sobre"><Bi pt="Sobre" en="About" /></a>
-        <a href={`${prefix}#experiencia`} class="link-u" data-spy-link="experiencia"><Bi pt="Experiência" en="Experience" /></a>
-        <a href={`${prefix}#certificados`} class="link-u" data-spy-link="certificados"><Bi pt="Certificados" en="Certificates" /></a>
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <a
+          href={homeHref}
+          class={isHome ? 'is-active' : ''}
+          data-spy-link="inicio"
+        >
+          <Bi pt="Início" en="Home" />
+        </a>
+        <a href={`${prefix}#sobre`} data-spy-link="sobre"><Bi pt="Sobre" en="About" /></a>
+        <a href={`${prefix}#experiencia`} data-spy-link="experiencia"><Bi pt="Experiência" en="Experience" /></a>
+        <a href={`${prefix}#certificados`} data-spy-link="certificados"><Bi pt="Certificados" en="Certificates" /></a>
         <a
           href={projectsHref}
-          class={`link-u ${activeNav === 'projects' ? 'is-active' : ''}`}
+          class={activeNav === 'projects' ? 'is-active' : ''}
           data-spy-link="projetos"
         >
           <Bi pt="Projetos" en="Projects" />
         </a>
-        <a href={`${prefix}#contato`} class="link-u" data-spy-link="contato"><Bi pt="Contato" en="Contact" /></a>
+        <a href={`${prefix}#contato`} data-spy-link="contato"><Bi pt="Contato" en="Contact" /></a>
       </nav>
     </div>
 
@@ -80,18 +89,22 @@ const projectsHref = isHome ? '#projetos' : '/projetos/';
         aria-controls="mobile-drawer"
         aria-label="Abrir menu"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 17h16"></path>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-line-1" d="M4 8h16"></path>
+          <path class="menu-line-2" d="M4 16h16"></path>
         </svg>
       </button>
     </div>
   </div>
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile">
-    <a href={`${prefix}#sobre`}><Bi pt="Sobre" en="About" /></a>
-    <a href={`${prefix}#experiencia`}><Bi pt="Experiência" en="Experience" /></a>
-    <a href={`${prefix}#certificados`}><Bi pt="Certificados" en="Certificates" /></a>
-    <a href={projectsHref}><Bi pt="Projetos" en="Projects" /></a>
-    <a href={`${prefix}#contato`}><Bi pt="Contato" en="Contact" /></a>
+    <div class="mobile-drawer-inner">
+      <a href={homeHref} data-spy-link="inicio"><Bi pt="Início" en="Home" /></a>
+      <a href={`${prefix}#sobre`} data-spy-link="sobre"><Bi pt="Sobre" en="About" /></a>
+      <a href={`${prefix}#experiencia`} data-spy-link="experiencia"><Bi pt="Experiência" en="Experience" /></a>
+      <a href={`${prefix}#certificados`} data-spy-link="certificados"><Bi pt="Certificados" en="Certificates" /></a>
+      <a href={projectsHref} data-spy-link="projetos"><Bi pt="Projetos" en="Projects" /></a>
+      <a href={`${prefix}#contato`} data-spy-link="contato"><Bi pt="Contato" en="Contact" /></a>
+    </div>
   </nav>
 </header>

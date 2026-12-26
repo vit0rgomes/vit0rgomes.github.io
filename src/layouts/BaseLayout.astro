@@ -131,6 +131,8 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
           if (langLabel) langLabel.textContent = lang === 'en' ? 'PT' : 'EN';
         }
 
+        var moveNavPill = function () {};
+
         document.addEventListener('astro:before-swap', function (ev) {
           ev.newDocument.documentElement.dataset.theme = document.documentElement.dataset.theme || 'light';
           ev.newDocument.documentElement.dataset.lang = document.documentElement.dataset.lang || 'pt';
@@ -169,12 +171,6 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
               }
 
               if (!hash) return;
-              var section = document.getElementById(hash.slice(1));
-              if (!section) return;
-
-              e.preventDefault();
-              e.stopPropagation();
-              e.stopImmediatePropagation();
 
               var mobileDrawer = document.getElementById('mobile-drawer');
               var mobileBtn = document.getElementById('mobile-menu-btn');
@@ -183,6 +179,22 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
                 if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
               }
 
+              if (hash === '#hero-section') {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                smoothScrollTo(0, 760);
+                try { history.pushState(null, '', '/'); } catch (err) {}
+                return;
+              }
+
+              var section = document.getElementById(hash.slice(1));
+              if (!section) return;
+
+              e.preventDefault();
+              e.stopPropagation();
+              e.stopImmediatePropagation();
+
               var targetY = section.getBoundingClientRect().top + window.scrollY - 72;
               smoothScrollTo(targetY, 760);
               try { history.pushState(null, '', hash); } catch (err) {}
@@ -190,7 +202,6 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             true
           );
 
-          // Cancelar rolagem programática se o usuário girar o mouse/tocar na tela
           window.addEventListener('wheel', function () {
             if (activeScrollRaf) {
               cancelAnimationFrame(activeScrollRaf);
@@ -208,6 +219,57 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
         var heroCleanup = null;
         var scrollEffectsCleanup = null;
         var revealObserver = null;
+        var mobileFocusObserver = null;
+
+        function initNavPill() {
+          var nav = document.getElementById('header-nav');
+          var pill = document.getElementById('nav-pill');
+          if (!nav || !pill) {
+            moveNavPill = function () {};
+            return;
+          }
+          var links = nav.querySelectorAll('a');
+          var hoveredLink = null;
+
+          moveNavPill = function (target) {
+            var el = target || hoveredLink || nav.querySelector('a.is-active');
+            if (!el || !el.offsetWidth) {
+              pill.classList.remove('is-ready');
+              return;
+            }
+            pill.style.width = el.offsetWidth + 'px';
+            pill.style.transform = 'translate(' + el.offsetLeft + 'px, -50%)';
+            pill.classList.add('is-ready');
+          };
+
+          if (!nav.dataset.pillBound) {
+            nav.dataset.pillBound = '1';
+            links.forEach(function (link) {
+              link.addEventListener('mouseenter', function () {
+                hoveredLink = link;
+                moveNavPill(link);
+              });
+              link.addEventListener('focus', function () {
+                hoveredLink = link;
+                moveNavPill(link);
+              });
+            });
+            nav.addEventListener('mouseleave', function () {
+              hoveredLink = null;
+              moveNavPill();
+            });
+            nav.addEventListener('focusout', function () {
+              setTimeout(function () {
+                if (!nav.contains(document.activeElement)) {
+                  hoveredLink = null;
+                  moveNavPill();
+                }
+              }, 20);
+            });
+          }
+
+          requestAnimationFrame(function () { moveNavPill(); });
+        }
 
         function initHeroCanvas() {
           if (heroCleanup) {
@@ -222,7 +284,9 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
 
           var width = 0;
           var height = 0;
-          var mouse = { x: -999, y: -999, active: false };
+          var pointer = { x: -999, y: -999, active: false };
+          var inView = true;
+          var rafId = null;
 
           function resize() {
             var rect = section.getBoundingClientRect();
@@ -233,10 +297,9 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            draw();
           }
 
-          function draw() {
+          function draw(now) {
             if (!width || !height) return;
             ctx.clearRect(0, 0, width, height);
             var styles = getComputedStyle(document.documentElement);
@@ -244,18 +307,25 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             var accentRGB = styles.getPropertyValue('--dot-accent-rgb').trim();
             var gap = 20;
 
+            var t = (now || performance.now()) * 0.00055;
+            var fx = pointer.active ? pointer.x : width * (0.76 + Math.sin(t * 1.1) * 0.14);
+            var fy = pointer.active ? pointer.y : height * (0.48 + Math.cos(t * 0.85) * 0.24);
+            var radius = pointer.active ? 115 : 138;
+            var push = pointer.active ? 5.5 : 3.2;
+
             for (var y = gap / 2; y < height; y += gap) {
               for (var x = gap / 2; x < width; x += gap) {
-                var dx = x - mouse.x;
-                var dy = y - mouse.y;
+                var dx = x - fx;
+                var dy = y - fy;
                 var dist = Math.hypot(dx, dy);
-                if (mouse.active && dist < 115) {
-                  var f = 1 - dist / 115;
-                  var px = x + (dx / (dist || 1)) * f * 5.5;
-                  var py = y + (dy / (dist || 1)) * f * 5.5;
-                  ctx.fillStyle = 'rgba(' + accentRGB + ', ' + (0.2 + f * 0.48).toFixed(2) + ')';
+                if (dist < radius) {
+                  var f = 1 - dist / radius;
+                  var px = x + (dx / (dist || 1)) * f * push;
+                  var py = y + (dy / (dist || 1)) * f * push;
+                  var alpha = pointer.active ? (0.2 + f * 0.48) : (0.14 + f * 0.3);
+                  ctx.fillStyle = 'rgba(' + accentRGB + ', ' + alpha.toFixed(2) + ')';
                   ctx.beginPath();
-                  ctx.arc(px, py, 1.25 + f * 1.15, 0, Math.PI * 2);
+                  ctx.arc(px, py, 1.2 + f * 1.15, 0, Math.PI * 2);
                   ctx.fill();
                 } else {
                   ctx.fillStyle = dotColor;
@@ -267,33 +337,100 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             }
           }
 
+          function loop(now) {
+            draw(now);
+            if (inView) {
+              rafId = requestAnimationFrame(loop);
+            } else {
+              rafId = null;
+            }
+          }
+
+          function startLoop() {
+            if (!rafId && inView) rafId = requestAnimationFrame(loop);
+          }
+
           function onMove(e) {
             var r = section.getBoundingClientRect();
-            mouse.x = e.clientX - r.left;
-            mouse.y = e.clientY - r.top;
-            mouse.active = true;
-            draw();
+            pointer.x = e.clientX - r.left;
+            pointer.y = e.clientY - r.top;
+            pointer.active = true;
+          }
+
+          function onTouch(e) {
+            if (!e.touches || !e.touches.length) return;
+            var r = section.getBoundingClientRect();
+            pointer.x = e.touches[0].clientX - r.left;
+            pointer.y = e.touches[0].clientY - r.top;
+            pointer.active = true;
           }
 
           function onLeave() {
-            mouse.active = false;
-            draw();
+            pointer.active = false;
           }
 
           var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
           if (ro) ro.observe(section);
+
+          var io = typeof IntersectionObserver !== 'undefined'
+            ? new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                if (inView) startLoop();
+              })
+            : null;
+          if (io) io.observe(section);
+
           section.addEventListener('mousemove', onMove);
+          section.addEventListener('touchmove', onTouch, { passive: true });
+          section.addEventListener('touchstart', onTouch, { passive: true });
           section.addEventListener('mouseleave', onLeave);
-          window.addEventListener('vg-theme-changed', draw);
+          section.addEventListener('touchend', onLeave, { passive: true });
 
           resize();
+          startLoop();
 
           heroCleanup = function () {
+            inView = false;
+            if (rafId) cancelAnimationFrame(rafId);
             if (ro) ro.disconnect();
+            if (io) io.disconnect();
             section.removeEventListener('mousemove', onMove);
+            section.removeEventListener('touchmove', onTouch);
+            section.removeEventListener('touchstart', onTouch);
             section.removeEventListener('mouseleave', onLeave);
-            window.removeEventListener('vg-theme-changed', draw);
+            section.removeEventListener('touchend', onLeave);
           };
+        }
+
+        function initMobileFocus() {
+          if (mobileFocusObserver) {
+            mobileFocusObserver.disconnect();
+            mobileFocusObserver = null;
+          }
+          var isTouchOrNarrow = window.matchMedia && window.matchMedia('(hover: none), (max-width: 780px)').matches;
+          var targets = document.querySelectorAll('.project-row, .timeline-item, .cert-row.is-clickable');
+          if (!targets.length) return;
+          if (!isTouchOrNarrow) {
+            targets.forEach(function (el) { el.classList.remove('in-focus'); });
+            return;
+          }
+          if (typeof IntersectionObserver === 'undefined') return;
+
+          mobileFocusObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                entry.target.classList.toggle('in-focus', entry.isIntersecting);
+              });
+            },
+            {
+              rootMargin: '-34% 0px -36% 0px',
+              threshold: 0.05,
+            }
+          );
+
+          targets.forEach(function (el) {
+            mobileFocusObserver.observe(el);
+          });
         }
 
         function initScrollEffects() {
@@ -307,9 +444,11 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
           var timelineWrap = document.getElementById('timeline-wrap');
           var timelineBar = document.getElementById('timeline-progress');
           var spyLinks = document.querySelectorAll('[data-spy-link]');
+          var sobreEl = document.getElementById('sobre');
           var homeSections = ['sobre', 'experiencia', 'certificados', 'projetos', 'contato']
             .map(function (id) { return document.getElementById(id); })
             .filter(Boolean);
+          var lastSpyId = null;
 
           function update() {
             var scrollTop = window.scrollY;
@@ -336,14 +475,20 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             }
 
             if (homeSections.length && spyLinks.length) {
-              var currentId = '';
-              var checkPos = scrollTop + 140;
-              homeSections.forEach(function (sec) {
-                if (sec.offsetTop <= checkPos) currentId = sec.id;
-              });
-              spyLinks.forEach(function (link) {
-                link.classList.toggle('is-active', link.getAttribute('data-spy-link') === currentId);
-              });
+              var currentId = 'inicio';
+              var checkPos = scrollTop + 150;
+              if (sobreEl && sobreEl.offsetTop <= checkPos) {
+                homeSections.forEach(function (sec) {
+                  if (sec.offsetTop <= checkPos) currentId = sec.id;
+                });
+              }
+              if (currentId !== lastSpyId) {
+                lastSpyId = currentId;
+                spyLinks.forEach(function (link) {
+                  link.classList.toggle('is-active', link.getAttribute('data-spy-link') === currentId);
+                });
+                moveNavPill();
+              }
             }
           }
 
@@ -358,13 +503,19 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             }
           }
 
+          function onResize() {
+            update();
+            moveNavPill();
+            initMobileFocus();
+          }
+
           window.addEventListener('scroll', onScroll, { passive: true });
-          window.addEventListener('resize', update, { passive: true });
+          window.addEventListener('resize', onResize, { passive: true });
           update();
 
           scrollEffectsCleanup = function () {
             window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', update);
+            window.removeEventListener('resize', onResize);
           };
         }
 
@@ -426,6 +577,7 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
               document.documentElement.dataset.lang = next;
               try { localStorage.setItem('vg-lang', next); } catch (e) {}
               syncLangUI();
+              requestAnimationFrame(function () { moveNavPill(); });
             });
           }
 
@@ -437,6 +589,9 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
               var collapsed = navEl.classList.toggle('is-collapsed');
               logoBtn.classList.toggle('is-collapsed', collapsed);
               logoBtn.setAttribute('aria-expanded', String(!collapsed));
+              if (!collapsed) {
+                setTimeout(function () { moveNavPill(); }, 320);
+              }
             });
           }
 
@@ -501,11 +656,12 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             });
           }
 
+          initNavPill();
           initHeroCanvas();
           initReveals();
           initScrollEffects();
+          initMobileFocus();
 
-          // Rolar suavemente caso tenha vindo de outra rota com hash (ex: /projetos/ -> /#sobre)
           if (window.location.hash && window.location.hash.length > 1) {
             var target = document.getElementById(window.location.hash.slice(1));
             if (target) {
