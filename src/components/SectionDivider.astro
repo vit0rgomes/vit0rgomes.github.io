@@ -5,11 +5,12 @@ interface Props {
 const { flip = false } = Astro.props;
 ---
 <div class={`section-divider ${flip ? 'is-flipped' : ''}`} aria-hidden="true">
-  <div class="container">
-    <svg viewBox="0 0 1020 32" preserveAspectRatio="none" fill="none">
-      <path d="M0,26 Q510,-10 1020,26" stroke="var(--rule)" stroke-width="1.2" />
-      <path d="M468,9.2 Q510,5.2 552,9.2" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" />
-      <circle cx="510" cy="8" r="2.2" fill="var(--accent)" />
-    </svg>
-  </div>
+  <svg viewBox="0 0 1440 44" preserveAspectRatio="none" fill="none">
+    <path
+      d="M0,40 Q720,-8 1440,40"
+      stroke="var(--rule)"
+      stroke-width="1.25"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
 </div>

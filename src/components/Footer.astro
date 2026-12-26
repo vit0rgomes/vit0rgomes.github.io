@@ -2,12 +2,20 @@
 import Bi from './Bi.astro';
 import { PROFILE } from '../data/profile';
 ---
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <span>© 2026 {PROFILE.fullName} · {PROFILE.location}</span>
-    <button type="button" class="footer-top link-u" data-scroll-top>
-      <Bi pt="Topo" en="Back to top" />
-      <span aria-hidden="true">↑</span>
-    </button>
+<div class="footer-wrap">
+  <div class="footer-arch" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path class="footer-arch-fill" d="M0,72 Q720,-22 1440,72 L1440,72 L0,72 Z"></path>
+      <path class="footer-arch-stroke" d="M0,72 Q720,-22 1440,72" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    </svg>
   </div>
-</footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 {PROFILE.fullName} · {PROFILE.location}</span>
+      <button type="button" class="footer-top link-u" data-scroll-top>
+        <Bi pt="Topo" en="Back to top" />
+        <span aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </footer>
+</div>
