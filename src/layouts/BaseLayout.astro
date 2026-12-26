@@ -329,7 +329,7 @@ const { title, description, isHome = false, activeNav = 'home' } = Astro.props;
             if (timelineWrap && timelineBar) {
               var rect = timelineWrap.getBoundingClientRect();
               var vh = window.innerHeight;
-              var start = vh * 0.72;
+              var start = vh * 0.45;
               var total = Math.max(1, rect.height - 24);
               var progress = Math.min(1, Math.max(0, (start - rect.top) / total));
               timelineBar.style.transform = 'scaleY(' + progress.toFixed(4) + ')';
