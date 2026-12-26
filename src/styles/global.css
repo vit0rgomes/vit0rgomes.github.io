@@ -564,6 +564,15 @@ a.vitor-logo:hover .vitor-cursor {
 /* Lista de projetos com recorte assimétrico no hover */
 .project-list {
   border-top: 1px solid var(--rule);
+  transition: border-top-color 0.2s ease;
+}
+
+.project-list:has(> .project-row:first-child:hover) {
+  border-top-color: transparent;
+}
+
+.project-row:has(+ .project-row:hover) {
+  border-bottom-color: transparent;
 }
 
 .project-row {
@@ -885,6 +894,15 @@ a.vitor-logo:hover .vitor-cursor {
 /* Certificados */
 .cert-list {
   border-top: 1px solid var(--rule);
+  transition: border-top-color 0.2s ease;
+}
+
+.cert-list:has(> .cert-row.is-clickable:first-child:hover) {
+  border-top-color: transparent;
+}
+
+.cert-row:has(+ .cert-row.is-clickable:hover) {
+  border-bottom-color: transparent;
 }
 
 .cert-row {
